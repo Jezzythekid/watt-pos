@@ -9,7 +9,8 @@
 ### backend:
 #### using docker
 
-- in the root directory run: `docker build -t watt_pos .`
+- cd to `./backend`
+- run: `docker build -t watt_pos .`
     - builds the docker image from the Dockerfile
     - `-t` specifies the name of the application
 - run `docker run -t -p 3000:3000 watt_pos`
