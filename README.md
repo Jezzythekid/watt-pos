@@ -3,6 +3,7 @@
 ## Toolchain
 
 - Backend: node.js + express
+- Frontend: node.js + react + Vite
 
 ## Install & run
 
@@ -24,3 +25,10 @@
 - run `npm install`
 - run `node ./App.js` 
 - open `http://localhost:3000` in a browser
+
+---
+### frontend:
+
+- cd to `./frontend/watt_pos_frontend`
+- run `npm install`
+- run `npm run dev`
