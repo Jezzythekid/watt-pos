@@ -7,8 +7,19 @@
 ## Install & run
 
 ### backend:
+#### using docker
 
-- `cd  ./backend`
-- `npm install`
-- `node ./App.js` 
+- in the root directory run: `docker build -t watt_pos .`
+    - builds the docker image from the Dockerfile
+    - `-t` specifies the name of the application
+- run `docker run -t -p 3000:3000 watt_pos`
+    - runs the docker image
+    - `-t` allocates a terminal interface
+    - `-p` forewards the port from the container to the localhost 3000 -> 3000
+
+#### using node:
+
+- cd to `./backend`
+- run `npm install`
+- run `node ./App.js` 
 - open `http://localhost:3000` in a browser
