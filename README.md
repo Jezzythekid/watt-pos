@@ -3,7 +3,7 @@
 ## Toolchain
 
 - Backend: node.js + express
-- Frontend: node.js + react + Vite
+- Frontend: node.js + react
 
 ## Install & run
 
