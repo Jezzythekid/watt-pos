@@ -8,7 +8,7 @@
 ## Install & run
 
 ### docker compose:
-- in the root directory run `docker compose up`
+- run `run.sh`
 
 
 ### backend:
