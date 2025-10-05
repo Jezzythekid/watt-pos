@@ -7,6 +7,10 @@
 
 ## Install & run
 
+### docker compose:
+- in the root directory run `docker compose up`
+
+
 ### backend:
 #### using docker
 
