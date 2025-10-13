@@ -6,8 +6,6 @@ services:
     volumes:
      - ./frontend:/app
      - /app/node_modules
-    working_dir: /app
-    command: npm start
 
   backend:
     build: ./backend
