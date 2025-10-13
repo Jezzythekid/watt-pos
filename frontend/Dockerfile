@@ -6,7 +6,6 @@ WORKDIR /app
  
 # Copy package.json and package-lock.json
 COPY package*.json ./
-COPY ./node_modules ./node_modules
  
 # Install dependencies
 RUN npm install

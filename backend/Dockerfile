@@ -5,7 +5,8 @@ FROM node
 WORKDIR /backend
 
 # Copy the current directory to the container
-COPY . /backend
+# COPY . /backend
+COPY package*.json ./
 
 # Install dependencies
 RUN npm install

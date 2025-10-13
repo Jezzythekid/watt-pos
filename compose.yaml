@@ -5,6 +5,7 @@ services:
       - "3001:3000"
     volumes:
      - ./frontend:/app
+     - /app/node_modules
     working_dir: /app
     command: npm start
 
@@ -14,3 +15,4 @@ services:
       - "3000:3000"
     volumes:
       - ./backend:/backend
+      - /backend/node_modules
