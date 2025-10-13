@@ -1,6 +1,15 @@
+# Base image
 FROM node
+
+# Set the working directory
 WORKDIR /backend
-COPY ./package.json /backend
-RUN npm install
+
+# Copy the current directory to the container
 COPY . /backend
-CMD ["node","App.js"]
+
+# Install dependencies
+RUN npm install
+RUN npm install -g nodemon
+
+# Run application using nodemon for live-updates on reload
+CMD ["nodemon","App.js"]
