@@ -2,10 +2,13 @@
     margin: 50px;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
     align-items: center;
 }
 
 .loginbox p {
     margin: 0px;
+}
+
+.loginbox button {
+    margin-top: 10px;
 }

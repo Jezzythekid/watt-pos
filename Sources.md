@@ -12,5 +12,6 @@ The sources I used as manual for this project:
 - https://www.w3schools.com/nodejs/nodejs_express.asp
 
 ## react
+- https://react.dev/learn
 - https://www.docker.com/blog/how-to-dockerize-react-app/
 - https://create-react-app.dev/docs/getting-started/
