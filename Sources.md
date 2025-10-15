@@ -15,3 +15,4 @@ The sources I used as manual for this project:
 - https://react.dev/learn
 - https://www.docker.com/blog/how-to-dockerize-react-app/
 - https://create-react-app.dev/docs/getting-started/
+- https://www.w3schools.com/react/react_router.asp

@@ -1,4 +1,5 @@
 import { useState } from 'react'; // for updating the page
+import { Routes, Route, Link } from "react-router-dom"; // for routing
 import './App.css';
 
 function Login() {
@@ -30,13 +31,14 @@ function Login() {
         <p>Password</p>
         <input type="password" value={password} onChange={handlePasswordChange}/>
         <button onClick={loginUser}>Login</button>
+        <Link to="/main">Go to main page</Link>
     </div>
   );
 }
 
 function Main() {
   return (
-    <div class="you have logged in">
+    <div class="main">
       <p>You have logged in!</p>
     </div>
   );
@@ -45,7 +47,12 @@ function Main() {
 export default function App() {
   return (
     <div className="App">
-        <Login />
+        <div>
+          <Routes>
+            <Route path="/" element={<Login />} />
+            <Route path="/main" element={<Main />} />
+          </Routes>
+        </div>
     </div>
   );
 }
