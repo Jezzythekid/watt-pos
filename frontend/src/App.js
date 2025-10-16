@@ -4,7 +4,7 @@ import './App.css';
 
 function Login() {
 
-  const [Content, setContent] = useState("hello");
+  const [content, setContent] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate(); // invoking the useNavigate hook
@@ -20,17 +20,20 @@ function Login() {
   function loginUser() {
     if (username == "admin" && password == "password") {
       navigate("/main");
+    } else{
+      setContent("Username or password is incorrect" );
     }
   }
 
   return (
     <div className="loginbox">
-        <p>Studentnumber</p>
-        <input type="text" value={username} onChange={handleUsernameChange}/>
+      <p style={{color:"#FF0000"}}>{content}</p>
+      <p>Studentnumber</p>
+      <input type="text" value={username} onChange={handleUsernameChange}/>
 
-        <p>Password</p>
-        <input type="password" value={password} onChange={handlePasswordChange}/>
-        <button onClick={loginUser}>Login</button>
+      <p>Password</p>
+      <input type="password" value={password} onChange={handlePasswordChange}/>
+      <button onClick={loginUser}>Login</button>
     </div>
   );
 }
