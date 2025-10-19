@@ -11,6 +11,10 @@ The sources I used as manual for this project:
 - https://medium.com/@muhammadnaqeeb/dockerizing-a-node-js-and-express-js-app-9cb31cf9139e
 - https://www.w3schools.com/nodejs/nodejs_express.asp
 
+## database
+- https://www.w3schools.com/nodejs/nodejs_mysql.asp
+- https://www.w3schools.com/mysql/
+
 ## react
 - https://react.dev/learn
 - https://www.docker.com/blog/how-to-dockerize-react-app/

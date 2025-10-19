@@ -11,6 +11,7 @@ COPY package*.json ./
 # Install dependencies
 RUN npm install
 RUN npm install -g nodemon
+RUN npm install mysql2
 
 # Run application using nodemon for live-updates on reload
 CMD ["nodemon","App.js"]

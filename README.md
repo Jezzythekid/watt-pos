@@ -10,6 +10,27 @@
 
 ### docker compose:
 - run `docker compose up --build -d`
+- Before testing the backend, create a database with a table fill it with some data
+    - run `docker exec -it watt_pos-database-1 mysql -u root -p`
+    - password = `password`
+    - run `CREATE DATABASE test;` 
+    - run:
+    ```sql
+    CREATE TABLE test.table (
+        name varchar(255),
+        age int
+    );
+    ```
+    - run:
+
+    ```sql
+    INSERT INTO test.table (name, age)
+    VALUES:
+        ("John Doe", 1),
+        ("Alice Cooper", 2);
+    ```
+    - run `exit;`
+
 
 
 ### backend:
