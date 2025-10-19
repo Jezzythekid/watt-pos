@@ -14,3 +14,10 @@ services:
     volumes:
       - ./backend:/backend
       - /backend/node_modules
+
+  database:
+    image: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
