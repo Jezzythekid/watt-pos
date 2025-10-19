@@ -20,3 +20,7 @@ The sources I used as manual for this project:
 
 - https://www.w3schools.com/react/react_router.asp
 - https://reactrouter.com/start/modes
+
+### jwt (JSON Web Token)
+
+- https://medium.com/@coderskamrul/react-authentication-with-jwt-30d57dc4cd6f
