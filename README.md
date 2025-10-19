@@ -31,7 +31,7 @@
     ```
     - run `exit;`
 
-
+## Install & run individual packages
 
 ### backend:
 #### using docker
