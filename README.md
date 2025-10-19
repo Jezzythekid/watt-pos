@@ -4,11 +4,12 @@
 
 - Backend: node.js + express
 - Frontend: node.js + react
+- Database: MySQL
 
 ## Install & run
 
 ### docker compose:
-- run `docker compose up --build`
+- run `docker compose up --build -d`
 
 
 ### backend:
@@ -51,3 +52,16 @@
 - cd to `./frontend/watt_pos`
 - run `npm install`
 - run `npm start`
+
+### Database:
+
+Database can only be ran using the `docker compose up --build -d`.
+
+to connect to the sql-monitor in the container run:
+
+- `docker exec -it watt_pos-database-1 mysql -u root -p`
+
+this will:
+- `docker exec` executes the `mysql -u root -p` command inside the container
+- `-it` allocated an tty and keeps the STDOUT open
+
