@@ -1,5 +1,8 @@
 import { useState } from 'react'; // for updating the page
-import { Routes, Route, Link, useNavigate } from "react-router-dom"; // for routing
+import { Routes, Route, useNavigate } from "react-router-dom"; // for routing
+import { AuthProvider, useAuth } from './Authentication/AuthContext';
+import ProtectedRoute from './Authentication/ProtectedRoute';
+
 import './App.css';
 
 function Login() {
@@ -7,6 +10,7 @@ function Login() {
   const [content, setContent] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const { login } = useAuth();
   const navigate = useNavigate(); // invoking the useNavigate hook
 
   function handleUsernameChange(e) {
@@ -18,11 +22,13 @@ function Login() {
   }
 
   function loginUser() {
-    if (username == "admin" && password == "password") {
-      navigate("/main");
-    } else{
-      setContent("Username or password is incorrect" );
-    }
+
+    const succes = login(username, password);
+    console.log("login attemt was " + succes ? "successful" : "unsuccessful");
+
+    succes ? navigate("/dashboard") : setContent("Username or password is incorrect" );
+    
+    return
   }
 
   return (
@@ -43,18 +49,23 @@ function Main() {
     <div class="main">
       <p>You have logged in!</p>
     </div>
-  );
+  );  
+
 }
 
 export default function App() {
   return (
-    <div className="App">
-        <div>
-          <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/main" element={<Main />} />
-          </Routes>
-        </div>
-    </div>
+    <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" 
+                  element={
+                    <ProtectedRoute>
+                      <Main />
+                    </ProtectedRoute>
+                  } />
+        </Routes>  
+    </AuthProvider>
   );
 }
