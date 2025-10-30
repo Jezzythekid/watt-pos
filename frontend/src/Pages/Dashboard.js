@@ -7,6 +7,8 @@
 
 import { useState } from "react";
 
+import "../Dashboard.css";
+
 const Dashboard = () => {
 
   const [cart, setCart] = useState([]);
@@ -51,10 +53,10 @@ const Dashboard = () => {
   // The key prop in <li> is necessary for React to efficiently update lists
   const listProducts = products.map(product => 
     <li key={product.id}>
-      {product.id} {product.name} €{product.price}
       <button onClick={() => {addToCart(product.id, product.name, product.price);}}>
         Add to cart
       </button>
+      {product.id} {product.name} €{product.price}
     </li>
   )
 
@@ -67,12 +69,17 @@ const Dashboard = () => {
   return (
     <div class="Dashboard">
       <p>You have logged in!</p>
-      <button onClick={() => {clearCart();}}>
-        clear cart
-      </button>
+      
 
-      <ul>{listProducts}</ul>
-      <ul>{listCart}</ul>
+      <div class="products">
+        <ul>{listProducts}</ul>
+      </div>
+      <div class="cart">
+        <button onClick={() => {clearCart();}}>
+        clear cart
+        </button>
+        <ul>{listCart}</ul>
+      </div>
     </div>
   );  
 }

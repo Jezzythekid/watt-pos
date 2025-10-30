@@ -1,0 +1,14 @@
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.products {
+    float: left;
+    padding-left: 10%;
+}
+
+.cart {
+    float: right;
+    padding-right: 10%;
+}
