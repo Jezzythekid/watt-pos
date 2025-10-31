@@ -12,6 +12,7 @@ COPY package*.json ./
 RUN npm install
 RUN npm install -g nodemon
 RUN npm install mysql2
+RUN npm install cors
 
 # Run application using nodemon for live-updates on reload
 CMD ["nodemon","App.js"]

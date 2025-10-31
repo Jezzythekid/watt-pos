@@ -1,7 +1,11 @@
 let mysql = require('mysql2/promise');
 const express = require("express");
 const app = express();
+const port = 3001;
 
+// cors used to grant api permissions
+const cors = require('cors');
+app.use(cors());
 
 
 async function getDataFromDB() {
