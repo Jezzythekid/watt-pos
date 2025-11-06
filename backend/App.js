@@ -26,7 +26,7 @@ async function getDataFromDB() {
 
     // querying database
     try {
-        var [rows, fields] = await db_con.query("SELECT * FROM test.table");
+        var [rows, fields] = await db_con.query("SELECT * FROM test.users");
     } catch (error) {
         console.log("error querying database:", error);
         return;
