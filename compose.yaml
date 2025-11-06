@@ -16,10 +16,8 @@ services:
       - /backend/node_modules
 
   database:
-    image: mysql
+    build: ./database
     ports:
       - "3306:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: password
     volumes:
-      - ./database:/var/lib/mysql
+      - ./database/mysql:/var/lib/mysql
