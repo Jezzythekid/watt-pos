@@ -1,14 +1,17 @@
-let mysql = require('mysql2/promise');
-const express = require("express");
-const app = express();
-const port = 3001;
+import mysql from 'mysql2/promise';
+import express from 'express';
+import cors from 'cors';
+import { loginUser } from './Authentication.js';
 
+const app = express();
 // cors used to grant api permissions
-const cors = require('cors');
+// express.json for json stuff
 app.use(cors());
 app.use(express.json())
 
+const port = 3001;
 
+// temporary function to check database connection
 async function getDataFromDB() {
     // connecting to database
     try {
@@ -19,7 +22,7 @@ async function getDataFromDB() {
             database: "test"
         });
 
-        con_status = await db_con.connect();
+        await db_con.connect();
     } catch (error) {
         console.log("error connecting to database:", error);
         return;
@@ -36,52 +39,6 @@ async function getDataFromDB() {
     // logging and returning results
     console.log("query result:", rows);
     return rows;
-}
-
-async function loginUser(username, password) {
-    // connect to database
-    try {
-        var db_con = await mysql.createConnection({
-            host: "database",
-            user: "root",
-            password: "password",
-            database: "test"
-        });
-
-        con_status = await db_con.connect();
-    } catch (error) {
-        console.log("error connecting to database:", error);
-        return;
-    }
-
-    // check if user exsist in db
-    try {
-        // query with ? as escape placeholder to avoid sql injection
-        var query = "SELECT * FROM test.users WHERE name = ?";
-        var [rows, fields] = await db_con.query(query, [username]);
-
-        if (Object.keys(rows).length == 0) {
-            console.log("user " + username + " does not exist")
-            return false;
-        }
-
-        console.log("user found: " + JSON.stringify(rows))
-
-        var query = "SELECT * FROM test.users WHERE name = ? AND password = ?";
-        var [rows, fields] = await db_con.query(query, [username, password]);
-
-        if (Object.keys(rows).length == 0) {
-            console.log("passwords do not match")
-            return false;
-        }
-
-        console.log("username and password match")
-        return true;
-
-    } catch (err) {
-        console.log("error msg: " + err)
-        return false;
-    }
 }
 
 app.get("/", async function(req, res) {
@@ -109,6 +66,7 @@ app.post("/api/login", async function(req, res) {
     // parsing JSON data
     var data = JSON.parse(data);
 
+    // checking if username + password combination exsist
     var result = await loginUser(data.username, data.password);
 
     if (result)
