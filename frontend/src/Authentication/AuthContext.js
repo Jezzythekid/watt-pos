@@ -4,6 +4,7 @@
 */
 
 import { createContext, useContext, useState } from "react";
+import axios from 'axios';
 
 // Create authemtication context object
 const AuthContext = createContext();
@@ -14,13 +15,32 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
 
     // Function to handle user login
-    const login = (username, password) => {
-        // TODO: replace with real authentication logic
+    const login = async (username, password) => {
+        console.log("attempting login");
+        
+        const data = {username: username, password: password};
+        var response;
 
-        if (username === "admin" && password === "password") {
+        try {
+            // Send POST request with username + password
+            var post_response = await axios.post('http://localhost:3000/api/login/', data);
+            // Store response
+            response = post_response;
+            console.log("send data: " + JSON.stringify(data));
+        } catch (err) {
+            console.log("error on sending data:" + err);
+            return false;
+        }
+
+        console.log("response: " + response.data + " type: " + typeof(response.data));
+
+        // Check if login was succefull
+        if (response.data == "success") {
+            console.log("login successfull");
             setUser({ username });
             return true;
         }
+        console.log("login failed");
         return false;
     };
 

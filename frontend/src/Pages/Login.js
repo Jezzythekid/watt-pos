@@ -26,9 +26,9 @@ const Login =() => {
     setPassword(e.target.value);
   }
 
-  function loginUser() {
+  async function loginUser() {
     // Call "global" login function from AuthContext to check credentials
-    const succes = login(username, password);
+    const succes = await login(username, password);
 
     succes ? navigate("/dashboard") 
       : setContent("Username or password is incorrect" );
@@ -42,14 +42,15 @@ const Login =() => {
 
         // send HTTP POST request to backend
         try {
-          const response = await axios.post('http://localhost:3000', data);
+          const response = await axios.post('http://localhost:3000/', data);
+          console.log("successfully send data: " + JSON.stringify(data) + " | respose: " + response.data);
           setPostResponse(response.data);
         } catch (error) {
           console.log("Error sending data");
           setPostResponse(error);
         }
       }
-
+      // the function works, but it does not render to the screen... useEffect()?
       postData();
   }
 
