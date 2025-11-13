@@ -3,15 +3,17 @@
  * On successful login, the user is redirected to the dashboard.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Authentication/AuthContext";
+import axios from 'axios';
 
 const Login =() => {
 
   const [content, setContent] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [postResponse, setPostResponse] = useState('');
 
   const { login } = useAuth(); // retrieving login function from AuthContext
   const navigate = useNavigate(); // invoking the useNavigate hook
@@ -32,6 +34,25 @@ const Login =() => {
       : setContent("Username or password is incorrect" );
   }
 
+  function TestPostRequest() {
+      // function to post data to backend
+      async function postData() {
+        // sample data to send to backend 
+        const data = { sample: "data" };
+
+        // send HTTP POST request to backend
+        try {
+          const response = await axios.post('http://localhost:3000', data);
+          setPostResponse(response.data);
+        } catch (error) {
+          console.log("Error sending data");
+          setPostResponse(error);
+        }
+      }
+
+      postData();
+  }
+
   return (
     <div className="loginbox">
       <p style={{color:"#FF0000"}}>{content}</p>
@@ -41,6 +62,8 @@ const Login =() => {
       <p>Password</p>
       <input type="password" value={password} onChange={handlePasswordChange}/>
       <button onClick={loginUser}>Login</button>
+      <button onClick={TestPostRequest}>test POST request</button>
+      <p>{postResponse}</p>
     </div>
   );
 }

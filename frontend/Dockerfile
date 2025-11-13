@@ -8,6 +8,10 @@ WORKDIR /app
 COPY package*.json ./
  
 # Install dependencies
+#  axios for making HTTP requests
+RUN npm install axios 
+
+#  react-router-dom for routing
 RUN npm install react-router-dom
 RUN npm install
  

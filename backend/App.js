@@ -49,6 +49,10 @@ app.get("/", async function(req, res) {
     return res.send(JSON.stringify(data));
 });
 
+app.post("/", function(req, res) {
+    return res.send("POST request received");
+});
+
 app.listen(3000, function(){
     console.log('Listening on port 3000');
 });
