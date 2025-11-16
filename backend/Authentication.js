@@ -33,6 +33,7 @@ export async function loginUser(username, password) {
         // check if user exsist, returning false if not
         if (Object.keys(rows).length == 0) {
             console.log("user " + username + " does not exist")
+            db_con.end();
             return false;
         }
 
@@ -45,15 +46,18 @@ export async function loginUser(username, password) {
         // check if username + password combination exsist, returns false if not
         if (Object.keys(rows).length == 0) {
             console.log("passwords do not match")
+            db_con.end();
             return false;
         }
 
         // returning true if username and password combination exsist
         console.log("username and password match")
+        db_con.end();
         return true;
 
     } catch (err) {
         console.log("error msg: " + err)
+        db_con.end();
         return false;
     }
 }
