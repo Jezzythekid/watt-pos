@@ -7,11 +7,18 @@ export async function connect_db() {
         var db_con = await mysql.createConnection({
             host: "database",
             user: "root",
-            password: "password",
-            database: "test"
+            password: "password"
         });
 
         await db_con.connect();
+
+        // create database
+        let query = "CREATE DATABASE IF NOT EXISTS test";
+        await db_con.query(query);
+
+        // create table
+        query = "CREATE TABLE IF NOT EXISTS test.users (name varchar(255), password varchar(255), age int)"
+        await db_con.query(query);
     } catch (err) {
         // on error: return NULL and print error to console
         console.log("error connecting to database:", err);
