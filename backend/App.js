@@ -1,7 +1,7 @@
 import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
-import { loginUser } from './Authentication.js';
+import { loginUser, addUser } from './Authentication.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -68,6 +68,23 @@ app.post("/api/login", async function(req, res) {
 
     // checking if username + password combination exsist
     var result = await loginUser(data.username, data.password);
+
+    if (result)
+        return res.send("success");
+    else   
+        return res.send("failed");
+});
+
+app.post("/api/add_user", async function(req, res) {
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    // Add user to database
+    var result = await addUser(data.username, data.password);
 
     if (result)
         return res.send("success");

@@ -1,5 +1,4 @@
-import mysql from 'mysql2/promise';
-
+import { connect_db, lookupUser_db, comparePassword_db, addNew_db, disconnect_db } from './Database.js'
 
 /* loginUser(username, password)
  * function connects to the database and checks if the username + password
@@ -9,55 +8,36 @@ import mysql from 'mysql2/promise';
  */ 
 export async function loginUser(username, password) {
     // Connect to database
-    try {
-        var db_con = await mysql.createConnection({
-            host: "database",
-            user: "root",
-            password: "password",
-            database: "test"
-        });
+    var db_con = await connect_db();
+    if (db_con == null) return false;
 
-        await db_con.connect();
-    } catch (error) {
-        console.log("error connecting to database:", error);
-        return;
-    }
+    // Check if username exsist
+    let exsist = await lookupUser_db(db_con, username);
+    if (!exsist) return false;
 
-    // Check if username + password combination exsist
-    try {
-        // query with ? as escape placeholder to avoid sql injection
-        // lookup username in database
-        var query = "SELECT * FROM test.users WHERE name = ?";
-        var [rows, fields] = await db_con.query(query, [username]);
+    // Check if username + password combination matches in the database
+    let success = await comparePassword_db(db_con, username, password);
+    if (!success) return false;
 
-        // check if user exsist, returning false if not
-        if (Object.keys(rows).length == 0) {
-            console.log("user " + username + " does not exist")
-            db_con.end();
-            return false;
-        }
+    disconnect_db(db_con);
 
-        console.log("user found: " + JSON.stringify(rows))
+    return true
+}
 
-        // lookup combination username + password
-        var query = "SELECT * FROM test.users WHERE name = ? AND password = ?";
-        var [rows, fields] = await db_con.query(query, [username, password]);
+export async function addUser(username, password) {
+    // Connect to database
+    var db_con = await connect_db();
+    if (db_con == null) return false;
 
-        // check if username + password combination exsist, returns false if not
-        if (Object.keys(rows).length == 0) {
-            console.log("passwords do not match")
-            db_con.end();
-            return false;
-        }
+    // Check if username already exsist
+    let exsist = await lookupUser_db(db_con, username);
+    if (exsist) return false;
 
-        // returning true if username and password combination exsist
-        console.log("username and password match")
-        db_con.end();
-        return true;
+    // Add user to database
+    let success = await addNew_db(db_con, username, password);
+    if (!success) return false;
 
-    } catch (err) {
-        console.log("error msg: " + err)
-        db_con.end();
-        return false;
-    }
+    disconnect_db(db_con);
+
+    return true
 }
