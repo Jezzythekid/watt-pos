@@ -13,6 +13,7 @@ RUN npm install
 RUN npm install -g nodemon
 RUN npm install mysql2
 RUN npm install cors
+RUN npm install bcrypt
 
 # Run application using nodemon for live-updates on reload
 CMD ["nodemon","App.js"]

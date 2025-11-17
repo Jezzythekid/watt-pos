@@ -1,6 +1,8 @@
 import bcrypt from "bcrypt";
 import mysql from 'mysql2/promise';
 
+// usually 10, but 8 has been deliberary chosen because the application will be localhosted on a (probably) slow PC
+const SALTROUNDS = 8;
 
 export async function connect_db() {
     // Connect to database and return connection if successfull
@@ -46,9 +48,6 @@ export async function lookupUser_db(db_con, username) {
         let query = "SELECT * FROM POS.users WHERE student_number = ?";
         let [rows, fields] = await db_con.query(query, [username]);
 
-        //test to see what fields contains
-        console.log("Full row object:", rows[0]);
-
         // check if user exsist, returning false if not
         if (Object.keys(rows).length == 0) {
             console.log("user " + username + " does not exist")
@@ -64,21 +63,18 @@ export async function lookupUser_db(db_con, username) {
     }
 }
 
-export async function comparePassword_db(db_con, username, password) {
+export async function comparePassword_db(db_con, username, plain_password) {
     // Check if username + password combination exsist
     try {
         // lookup combination username + password
-        let query = "SELECT * FROM POS.users WHERE student_number = ? AND password_hash = ?";
-        let [rows, fields] = await db_con.query(query, [username, password]);
+        let query = "SELECT * FROM POS.users WHERE student_number = ?";
+        let [rows, fields] = await db_con.query(query, [username]);
 
         // check if username + password combination exsist, returns false if not
-        if (Object.keys(rows).length == 0) {
-            console.log(username + "'s password does not match with db");
-            return false;
-        }
+        let db_password = rows[0].password_hash;
+        let success = await bcrypt.compare(plain_password, db_password);
 
-        // returning true if username and password combination exsist
-        return true;
+        return success ? true : false;
     } catch(err) {
         // on error: return false and print error to console
         console.log("error checking if user exsist:", err);
@@ -86,12 +82,15 @@ export async function comparePassword_db(db_con, username, password) {
     }
 }
 
-export async function addNew_db(db_con, username, password) {
+export async function addNew_db(db_con, username, plain_password) {
+    // generate hash
+    let hash_password = await bcrypt.hash(plain_password, SALTROUNDS);
+
     // Add new user to database
     try {
         // insert user into database
         let query = "INSERT INTO POS.users (student_number, password_hash) VALUES (?, ?)";
-        await db_con.query(query, [username, password]);
+        await db_con.query(query, [username, hash_password]);
         return true;
     } catch(err) {
         // on error: return false and print error to console
