@@ -18,8 +18,7 @@ async function getDataFromDB() {
         var db_con = await mysql.createConnection({
             host: "database",
             user: "root",
-            password: "password",
-            database: "test"
+            password: "password"
         });
 
         await db_con.connect();
@@ -30,7 +29,7 @@ async function getDataFromDB() {
 
     // querying database
     try {
-        var [rows, fields] = await db_con.query("SELECT * FROM test.users");
+        var [rows, fields] = await db_con.query("SELECT * FROM POS.users");
     } catch (error) {
         console.log("error querying database:", error);
         return;
