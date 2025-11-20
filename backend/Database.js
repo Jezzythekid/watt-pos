@@ -14,13 +14,25 @@ export async function connect_db() {
         });
 
         await db_con.connect();
-
-        // create database
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error connecting to database:", err);
+        return null;
+    }
+    
+    // create database
+    try {
         let query = "CREATE DATABASE IF NOT EXISTS POS";
         await db_con.query(query);
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error creating database:", err);
+        return null;
+    }
 
-        // create users table
-        query = "CREATE TABLE IF NOT EXISTS POS.users (" + 
+    // create users table
+    try {
+        let query = "CREATE TABLE IF NOT EXISTS POS.users (" + 
                 "first_name varchar(255)," + 
                 "last_name varchar(255)," + 
                 "student_number int," +
@@ -33,7 +45,43 @@ export async function connect_db() {
         await db_con.query(query);
     } catch (err) {
         // on error: return NULL and print error to console
-        console.log("error connecting to database:", err);
+        console.log("error creating POS.users:", err);
+        return null;
+    }
+
+    // create users table
+    try {
+        let query = "CREATE TABLE IF NOT EXISTS POS.categories (" + 
+                "category_id int," +
+                "category_name varchar(255)," +
+                "category_place int," +
+                "enabled bool," +
+                "PRIMARY KEY (category_id))";
+        
+        await db_con.query(query);
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error creating POS.categories", err);
+        return null;
+    }
+    
+    // create users table
+    try {
+        let query = "CREATE TABLE IF NOT EXISTS POS.products (" + 
+                "product_id int," +
+                "product_name varchar(255)," + 
+                "price float," + 
+                "stock int," +
+                "legal_age date," + 
+                "category_id int," + 
+                "enabled bool," +
+                "PRIMARY KEY (product_id)," +
+                "FOREIGN KEY (category_id) REFERENCES POS.categories(category_id))";
+        
+        await db_con.query(query);
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error creating POS.products", err);
         return null;
     }
 
