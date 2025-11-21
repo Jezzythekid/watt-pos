@@ -147,6 +147,22 @@ export async function addNew_db(db_con, username, plain_password) {
     }
 }
 
+export async function getProducts_db(db_con) {
+    // get enabled products from database.
+    if (!db_con) {
+        console.log("Error: database connection is undefined");
+        return null;
+    }
+    try {
+        let sql = "SELECT * FROM POS.products WHERE enabled = true";
+        let [rows] = await db_con.query(sql);
+        return rows;
+    } catch (err) {
+        console.log("Error getting products " + err);
+        return null;
+    }
+}
+
 export function disconnect_db(db_con) {
     // End connection with database
     db_con.end();
