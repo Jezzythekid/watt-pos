@@ -9,29 +9,6 @@ import { useState, useEffect } from "react";
 
 import "../Dashboard.css";
 
-// Temporary component to demonstrate backend connection
-// Component to fetch and display data from the database trough the backend express api
-function Backend() {
-  const [data, setData] = useState('');
-
-  // useEffect has something to do with connecting 
-  // to an external service outside of react
-  useEffect(() => {
-    // fetch data from backend api
-    async function fetchData() {
-      const response = await fetch('http://localhost:3000');
-      const newData = await response.text();
-      setData(newData);
-    }
-
-    fetchData();
-  }, [])
-
-  return (
-    <div>{data}</div>
-  )
-}
-
 const Dashboard = () => {
 
   const [cart, setCart] = useState([]);
@@ -94,8 +71,6 @@ const Dashboard = () => {
   return (
     <div class="Dashboard">
       <p>You have logged in!</p>
-      <Backend />
-      
 
       <div class="products">
         <ul>{listProducts}</ul>
