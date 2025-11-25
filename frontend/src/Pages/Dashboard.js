@@ -35,27 +35,28 @@ function Backend() {
 const Dashboard = () => {
 
   const [cart, setCart] = useState([]);
+  const [products, setProducts] = useState([]);
 
-  // Temporary hardcoded list of products
-  // TODO: replace with real product data from database
-  const products = [{
-    id: 1,
-    name: 'Pepsi',
-    price: 1.00
-  }, {
-    id: 2,
-    name: 'Coca-Cola',
-    price: 1.00
-  }, {
-    id: 3,
-    name: 'Sprite',
-    price: 1.00
-  }, {
-    id: 4,
-    name: 'Fanta',
-    price: 1.00
-  }];
+  // Function that gets the avaiable products from the backend
+  // useEffect used because otherwise an infinite re-renders are caused 
+  useEffect(() => {
 
+    // function that fetches product data from backend
+    async function get_products() {
+      try {
+        let result = await fetch("http://localhost:3000/api/get_products");
+        let data = await result.json();
+        setProducts(data);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+        setProducts([]);
+      }
+    }
+
+    get_products();
+  }, []);
+
+  // function to add products to cart
   function addToCart(id, name, price) {
     setCart([
       // Copy exsisting entries
@@ -68,6 +69,7 @@ const Dashboard = () => {
     ]);
   }
 
+  // function to clear cart
   function clearCart() {
     setCart([]);
   }
@@ -75,11 +77,11 @@ const Dashboard = () => {
   // Generate list items for each product
   // The key prop in <li> is necessary for React to efficiently update lists
   const listProducts = products.map(product => 
-    <li key={product.id}>
-      <button onClick={() => {addToCart(product.id, product.name, product.price);}}>
+    <li key={product.product_id}>
+      <button onClick={() => {addToCart(product.product_id, product.product_name, product.price);}}>
         Add to cart
       </button>
-      {product.id} {product.name} €{product.price}
+      {product.product_name} €{product.price}
     </li>
   )
 
