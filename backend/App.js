@@ -92,7 +92,7 @@ app.post("/api/add_user", async function(req, res) {
         return res.send("failed");
 });
 
-app.post("/api/get_products", async function(req, res) {
+app.get("/api/get_products", async function(req, res) {
     // get products from database
     var result = await getProducts();
     
