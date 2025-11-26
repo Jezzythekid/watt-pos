@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { Products } from "../Products/Products.js";
 import { Cart } from "../Products/Cart.js"
+import { Categories } from "../Products/Categories.js"
 
 import "../Dashboard.css";
 
@@ -18,6 +19,7 @@ const Dashboard = () => {
   return (
     <div class="Dashboard">
       <p>You have logged in!</p>
+      <Categories/>
       <Products cart={cart} setCart={setCart}/>
       <Cart cart={cart} setCart={setCart}/>
     </div>
