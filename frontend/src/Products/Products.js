@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 // Products components handles the getting of the products from the backend
 // TODO: add category filter
 // TODO: add out of stock stuff
-export function Products({ cart, setCart }) {
+export function Products({ cart, setCart, category }) {
   const [products, setProducts] = useState([]);
 
     // Function that gets the avaiable products from the backend
@@ -12,7 +12,7 @@ export function Products({ cart, setCart }) {
       // function that fetches product data from backend
       async function get_products() {
         try {
-          let result = await fetch("http://localhost:3000/api/get_products");
+          let result = await fetch("http://localhost:3000/api/get_products?category=" + category);
           let data = await result.json();
           setProducts(data);
         } catch (error) {
@@ -22,7 +22,7 @@ export function Products({ cart, setCart }) {
       }
 
       get_products();
-    }, []);
+    }, [category]);
   
 
   // function to add products to cart

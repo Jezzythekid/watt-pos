@@ -15,12 +15,13 @@ import "../Dashboard.css";
 
 const Dashboard = () => {
   const [cart, setCart] = useState([]);
+  const [category, setCategory] = useState("Drinks");
 
   return (
     <div class="Dashboard">
       <p>You have logged in!</p>
-      <Categories/>
-      <Products cart={cart} setCart={setCart}/>
+      <Categories setCategory={setCategory}/>
+      <Products cart={cart} setCart={setCart} category={category}/>
       <Cart cart={cart} setCart={setCart}/>
     </div>
   );  
