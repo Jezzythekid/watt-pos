@@ -2,7 +2,7 @@ import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
-import { getProducts } from './Products.js';
+import { getProducts, getCategories } from './Products.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -99,6 +99,15 @@ app.get("/api/get_products", async function(req, res) {
     // get products from database
     var result = await getProducts(category);
     
+    if (result != null)
+        return res.send(result);
+    else
+        return res.send("error");
+});
+
+app.get("/api/get_categories", async function(req, res) {
+    var result = await getCategories();
+
     if (result != null)
         return res.send(result);
     else

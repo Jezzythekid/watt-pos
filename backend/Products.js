@@ -1,8 +1,20 @@
-import { connect_db, getProducts_db, disconnect_db } from './Database.js'
+import { connect_db, getProducts_db, getCategories_db, disconnect_db } from './Database.js'
 
 /* loginUser(username, password)
  * function connects to the database and returns all products  
  */ 
+export async function getCategories() {
+    var db_con = await connect_db();
+    if (db_con == null) return false;
+
+    // Check if username exsist
+    let categories = await getCategories_db(db_con);
+    if (categories == null) return false;
+    
+    disconnect_db(db_con);
+    return categories;
+}
+
 export async function getProducts(category) {
     // Connect to database
     var db_con = await connect_db();

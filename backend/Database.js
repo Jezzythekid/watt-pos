@@ -166,6 +166,21 @@ export async function getProducts_db(db_con, category) {
     }
 }
 
+export async function getCategories_db(db_con) {
+    if (!db_con) {
+        console.log("Error: database connection is undefined");
+        return null;
+    }
+    try {
+        let sql = "SELECT POS.categories.category_name FROM POS.categories" ;
+        let [rows] = await db_con.query(sql);
+        return rows;
+    } catch (err) {
+        console.log("Error getting categories: " + err);
+        return null;
+    }
+}
+
 export function disconnect_db(db_con) {
     // End connection with database
     db_con.end();
