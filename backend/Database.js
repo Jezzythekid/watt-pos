@@ -147,15 +147,18 @@ export async function addNew_db(db_con, username, plain_password) {
     }
 }
 
-export async function getProducts_db(db_con) {
+export async function getProducts_db(db_con, category) {
     // get enabled products from database.
     if (!db_con) {
         console.log("Error: database connection is undefined");
         return null;
     }
     try {
-        let sql = "SELECT * FROM POS.products WHERE enabled = true";
-        let [rows] = await db_con.query(sql);
+        let sql = "SELECT POS.products.* FROM POS.products " + 
+            "INNER JOIN POS.categories ON POS.products.category_id = POS.categories.category_id " + 
+            'WHERE POS.products.enabled = 1 AND POS.categories.category_name = ?';
+
+        let [rows] = await db_con.query(sql, [category]);
         return rows;
     } catch (err) {
         console.log("Error getting products " + err);

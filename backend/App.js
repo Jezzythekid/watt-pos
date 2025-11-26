@@ -93,8 +93,11 @@ app.post("/api/add_user", async function(req, res) {
 });
 
 app.get("/api/get_products", async function(req, res) {
+    // Get query parameters
+    const {category} = req.query;
+
     // get products from database
-    var result = await getProducts();
+    var result = await getProducts(category);
     
     if (result != null)
         return res.send(result);
