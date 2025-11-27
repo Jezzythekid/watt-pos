@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 
 // Products components handles the getting of the products from the backend
-// TODO: add category filter
 // TODO: add out of stock stuff
 export function Products({ cart, setCart, category }) {
   const [products, setProducts] = useState([]);
@@ -27,15 +26,30 @@ export function Products({ cart, setCart, category }) {
 
   // function to add products to cart
   function addToCart(id, name, price) {
-    setCart([
-      // Copy exsisting entries
-      ...cart,
-      {
-        id: id, 
-        productName: name,
-        price: price,
-      },
-    ]);
+    let alreadyInCart = cart.find(prod => prod.id == id);
+
+    // increment amount if the product already exsist
+    // else add the product to the cart and set amount: 1
+    if (alreadyInCart) {
+      setCart(cart.map(prod =>{
+          if (prod.id == id)
+            return {...prod, amount: prod.amount + 1};
+          else
+            return prod
+      }))
+    
+    } else {
+      setCart([
+        // Copy exsisting entries
+        ...cart,
+        {
+          amount: 1,
+          id: id, 
+          productName: name,
+          price: price,
+        },
+      ]);
+    }
   }
 
   // Generate list items for each product
