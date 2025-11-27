@@ -1,4 +1,5 @@
-import { connect_db, lookupUser_db, comparePassword_db, addNew_db, disconnect_db } from './Database.js'
+import { connect_db,  disconnect_db } from './Database/Connection.js'
+import { lookupUser_db, comparePassword_db, addNew_db } from './Database/Users.js'
 
 /* loginUser(username, password)
  * function connects to the database and checks if the username + password

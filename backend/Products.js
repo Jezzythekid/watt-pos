@@ -1,4 +1,5 @@
-import { connect_db, getProducts_db, getCategories_db, disconnect_db } from './Database.js'
+import { connect_db,  disconnect_db } from './Database/Connection.js'
+import { getProducts_db, getCategories_db } from './Database/Products.js'
 
 /* loginUser(username, password)
  * function connects to the database and returns all products  
