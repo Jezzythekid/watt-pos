@@ -12,47 +12,6 @@ app.use(express.json())
 
 const port = 3001;
 
-// temporary function to check database connection
-async function getDataFromDB() {
-    // connecting to database
-    try {
-        var db_con = await mysql.createConnection({
-            host: "database",
-            user: "root",
-            password: "password"
-        });
-
-        await db_con.connect();
-    } catch (error) {
-        console.log("error connecting to database:", error);
-        return;
-    }
-
-    // querying database
-    try {
-        var [rows, fields] = await db_con.query("SELECT * FROM POS.users");
-    } catch (error) {
-        console.log("error querying database:", error);
-        return;
-    }
-
-    // logging and returning results
-    console.log("query result:", rows);
-    return rows;
-}
-
-app.get("/", async function(req, res) {
-
-    // getting data from database
-    // await is used to wait for the promise to resolve
-    let data = await getDataFromDB();
-
-    console.log("data to send:", data);
-
-    // responding with JSON data as a string
-    return res.send(JSON.stringify(data));
-});
-
 app.post("/", function(req, res) {
     console.log("POST request received | Data: " + JSON.stringify(req.body));
     return res.send("POST request received");
