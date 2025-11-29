@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
 import { getProducts, getCategories } from './Products.js';
+import { addPurchase } from './Purchases.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -49,6 +50,17 @@ app.post("/api/add_user", async function(req, res) {
         return res.send("success");
     else   
         return res.send("failed");
+});
+
+app.post("/api/add_purchase", async function(req, res) {
+    data = JSON.stringify(req.body);
+    console.log("Handling POST request: " + data);
+
+    var data = JSON.parse(data);
+
+    var result = await addPurchase(data);
+
+    res.send(result == null ? "falied" : "success");
 });
 
 app.get("/api/get_products", async function(req, res) {
