@@ -14,8 +14,8 @@ export function Categories({setCategory}) {
         let categories = await data.json();
         setCategories(categories);
       } catch (err) {
-        console.error("Error fetching products:", error);
-        setProducts([]);
+        console.error("Error fetching products:", err);
+        setCategories([]);
       }
     }
 
