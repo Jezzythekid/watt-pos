@@ -2,10 +2,11 @@
 // Cart handles the current products within the cart
 // TODO: add counter on duplicate products and price calculator
 // TODO: add total price calculator
-export function Cart({ cart, setCart }) {
+export function Cart({ cart, setCart, totalPrice, setTotalPrice }) {
   // function to clear cart
   function clearCart() {
     setCart([]);
+    setTotalPrice(0);
   }
 
   // create the list of products in the cart
@@ -21,6 +22,7 @@ export function Cart({ cart, setCart }) {
         clear cart
       </button>
       <ul>{listCart}</ul>
+      <p>Total: €{totalPrice}</p>
     </div>
   )
 }

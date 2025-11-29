@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 // Products components handles the getting of the products from the backend
 // TODO: add out of stock stuff
-export function Products({ cart, setCart, category }) {
+export function Products({ cart, setCart, category, setTotalPrice }) {
   const [products, setProducts] = useState([]);
 
     // Function that gets the avaiable products from the backend
@@ -32,10 +32,7 @@ export function Products({ cart, setCart, category }) {
     // else add the product to the cart and set amount: 1
     if (alreadyInCart) {
       setCart(cart.map(prod =>{
-          if (prod.id == id)
-            return {...prod, amount: prod.amount + 1};
-          else
-            return prod
+        return prod.id == id ? {...prod, amount: prod.amount + 1} : prod;
       }))
     
     } else {
@@ -50,6 +47,9 @@ export function Products({ cart, setCart, category }) {
         },
       ]);
     }
+
+    // calculate total price (keep a numeric value and round to 2 decimals)
+    setTotalPrice(n => Number((n + price).toFixed(2)));
   }
 
   // Generate list items for each product
