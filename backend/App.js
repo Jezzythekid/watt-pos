@@ -29,10 +29,7 @@ app.post("/api/login", async function(req, res) {
     // checking if username + password combination exsist
     var result = await loginUser(data.username, data.password);
 
-    if (result)
-        return res.send("success");
-    else   
-        return res.send("failed");
+    return res.send(result ? "success" : "failed");
 });
 
 app.post("/api/add_user", async function(req, res) {
@@ -46,10 +43,7 @@ app.post("/api/add_user", async function(req, res) {
     // Add user to database
     var result = await addUser(data.username, data.password);
 
-    if (result)
-        return res.send("success");
-    else   
-        return res.send("failed");
+    return res.send(result ? "success" : "failed");
 });
 
 app.post("/api/add_purchase", async function(req, res) {
@@ -60,7 +54,7 @@ app.post("/api/add_purchase", async function(req, res) {
 
     var result = await addPurchase(data);
 
-    res.send(result == null ? "falied" : "success");
+    return res.send(result == null ? "failed" : "success");
 });
 
 app.get("/api/get_products", async function(req, res) {
@@ -70,19 +64,13 @@ app.get("/api/get_products", async function(req, res) {
     // get products from database
     var result = await getProducts(category);
     
-    if (result != null)
-        return res.send(result);
-    else
-        return res.send("error");
+    return res.send((result == null) ? "failed" : result )
 });
 
 app.get("/api/get_categories", async function(req, res) {
     var result = await getCategories();
 
-    if (result != null)
-        return res.send(result);
-    else
-        return res.send("error");
+    return res.send((result == null) ? "failed" : result )
 });
 
 app.listen(3000, function(){
