@@ -7,11 +7,16 @@ export async function addPurchase(data) {
     
     let db_con = await connect_db();
     // insert total purchase
-    let id = await insertPurchase_db(db_con, data.user_name, data.total_price);
+    let purchase_id = await insertPurchase_db(db_con, data.user_name, data.total_price);
 
-    // todo implement insert purchase item function
+    // TODO add function that removes all purchases if one insert purchase_item fails
+    let success = null;
+    for (const product of data.products) {
+        success = await insertPurchaseItem_db(db_con, purchase_id, product.name, product.amount);
+        if (success == null) return null;
+    }
 
     // disconnect database
     disconnect_db(db_con);
-    return id == null ? null : id;
+    return success == null ? null : success;
 }

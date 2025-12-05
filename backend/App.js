@@ -47,14 +47,14 @@ app.post("/api/add_user", async function(req, res) {
 });
 
 app.post("/api/add_purchase", async function(req, res) {
-    data = JSON.stringify(req.body);
-    console.log("Handling POST request: " + data);
+    let json_data = JSON.stringify(req.body);
+    console.log("Handling POST request: " + json_data);
 
-    var data = JSON.parse(data);
+    var data = JSON.parse(json_data);
 
     var result = await addPurchase(data);
 
-    return res.send(result == null ? "failed" : "success");
+    return res.send(result ? "success" : "failed");
 });
 
 app.get("/api/get_products", async function(req, res) {

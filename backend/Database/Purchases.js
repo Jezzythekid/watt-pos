@@ -21,6 +21,21 @@ export async function  insertPurchase_db(db_con, user_name, total_price) {
     };
 }
 
-export async function insertPurchaseItem_db(db_con, purchase_id, product, price, amount, subtotal_price) {
+export async function insertPurchaseItem_db(db_con, purchase_id, product_name, amount) {
+    let query = "INSERT INTO POS.purchase_items " +
+        "(purchase_id, product_id, product_name, price, amount, subtotal_price) " +
+        "SELECT ?, products.product_id, products.product_name, products.price, ?, products.price * ? " +
+        "FROM POS.products WHERE POS.products.product_name = ?";
     
+    try {
+        let [result] = await db_con.query(query, [purchase_id, amount, amount, product_name]);
+        console.log("inserted " + amount + " x " + product_name + " into purchase_items | affectedRows: ", result.affectedRows + ' ' + typeof(result.affectedRows));
+
+        // if insert does not affect 1 row, something went wrong, so return null
+        if (result.affectedRows != 1) return null;
+        return true;
+    } catch (err) {
+        console.error("Error inserting purchase_item: " + err);
+        return null;
+    }
 }
