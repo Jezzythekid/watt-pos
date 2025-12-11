@@ -42,7 +42,7 @@ export function Products({ cart, setCart, category, setTotalPrice }) {
         {
           amount: 1,
           id: id, 
-          productName: name,
+          name: name,
           price: price,
         },
       ]);

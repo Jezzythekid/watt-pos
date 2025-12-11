@@ -6,7 +6,10 @@
  * This page is protected by ProtectedRoute, so only logged-in users can access it.
  */
 
+import axios from 'axios';
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { Products } from "../Products/Products.js";
 import { Cart } from "../Products/Cart.js"
 import { Categories } from "../Products/Categories.js"
@@ -14,9 +17,33 @@ import { Categories } from "../Products/Categories.js"
 import "../Dashboard.css";
 
 const Dashboard = () => {
+  const navigate = useNavigate(); // invoking the useNavigate hook
+
   const [cart, setCart] = useState([]);
   const [category, setCategory] = useState("Drinks");
   const [totalPrice, setTotalPrice] = useState(0.0);
+
+  async function submitPurchase() {
+    // setup packet
+    var data = {
+      user_name:123456, //TODO get username
+      total_price:totalPrice,
+      products:cart
+    }
+
+    let response;
+
+    try {
+      let post_response = await axios.post("http://localhost:3000/api/add_purchase", data);
+      response = post_response.data;
+    } catch (err) {
+      console.log("Error submitting purchases" + err);
+      response = err;
+    }
+
+    // navigate to login screen when purchase is successful, or show alert if unsuccesful
+    response == "success" ? navigate("/login") : alert("error purchase was unsuccessful\n " + err);
+  }
 
   return (
     <div class="Dashboard">
@@ -30,6 +57,7 @@ const Dashboard = () => {
         setCart={setCart}
         totalPrice={totalPrice}
         setTotalPrice={setTotalPrice}/>
+      <button onClick={submitPurchase}>buy</button>
     </div>
   );  
 }
