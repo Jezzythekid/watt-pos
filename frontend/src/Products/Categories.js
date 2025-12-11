@@ -24,7 +24,7 @@ export function Categories({setCategory}) {
 
   // generate the butten for each item in categories 
   const listCategories = categories.map(item =>
-    <li>
+    <li key={item.category_id}>
       <button onClick={() => {setCategory(item.category_name)}}>
         {item.category_name}
       </button>

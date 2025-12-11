@@ -23,7 +23,7 @@ export async function getCategories_db(db_con) {
         return null;
     }
     try {
-        let sql = "SELECT POS.categories.category_name FROM POS.categories" ;
+        let sql = "SELECT POS.categories.category_id, POS.categories.category_name FROM POS.categories" ;
         let [rows] = await db_con.query(sql);
         return rows;
     } catch (err) {
