@@ -78,9 +78,9 @@ export async function create_purchases_table(db_con) {
     try {
         let query = "CREATE TABLE IF NOT EXISTS POS.purchases (" + 
                 "purchase_id int NOT NULL AUTO_INCREMENT," +
-                "user_id int," +
+                "user_id int NOT NULL," +
                 "timestamp datetime DEFAULT CURRENT_TIMESTAMP," +
-                "total_price float," + 
+                "total_price float NOT NULL," + 
                 "PRIMARY KEY (purchase_id)," +
                 "FOREIGN KEY (user_id) REFERENCES POS.users(user_id))";
         

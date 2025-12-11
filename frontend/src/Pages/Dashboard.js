@@ -10,6 +10,7 @@ import axios from 'axios';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useAuth } from "../Authentication/AuthContext";
 import { Products } from "../Products/Products.js";
 import { Cart } from "../Products/Cart.js"
 import { Categories } from "../Products/Categories.js"
@@ -19,6 +20,8 @@ import "../Dashboard.css";
 const Dashboard = () => {
   const navigate = useNavigate(); // invoking the useNavigate hook
 
+  const { user } = useAuth();
+
   const [cart, setCart] = useState([]);
   const [category, setCategory] = useState("Drinks");
   const [totalPrice, setTotalPrice] = useState(0.0);
@@ -26,7 +29,7 @@ const Dashboard = () => {
   async function submitPurchase() {
     // setup packet
     var data = {
-      user_name:123456, //TODO get username
+      user_name:Number(user.username),
       total_price:totalPrice,
       products:cart
     }
@@ -42,12 +45,12 @@ const Dashboard = () => {
     }
 
     // navigate to login screen when purchase is successful, or show alert if unsuccesful
-    response == "success" ? navigate("/login") : alert("error purchase was unsuccessful\n " + err);
+    response == "success" ? navigate("/login") : alert("error purchase was unsuccessful\n" + response);
   }
 
   return (
     <div class="Dashboard">
-      <p>You have logged in!</p>
+      <p>Welcome {user.username}</p>
       <Categories setCategory={setCategory}/>
       <Products cart={cart} 
         setCart={setCart} 
