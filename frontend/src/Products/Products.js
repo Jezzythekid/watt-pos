@@ -55,7 +55,7 @@ export function Products({ cart, setCart, category, setTotalPrice }) {
   // Generate list items for each product
   // The key prop in <li> is necessary for React to efficiently update lists
   const listProducts = products.map(product => 
-    <li key={product.product_id}>
+    <li class="product-item" key={product.product_id}>
       <button onClick={() => {addToCart(product.product_id, product.product_name, product.price);}}>
         Add to cart
       </button>

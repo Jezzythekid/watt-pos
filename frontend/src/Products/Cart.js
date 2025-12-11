@@ -11,14 +11,14 @@ export function Cart({ cart, setCart, totalPrice, setTotalPrice }) {
 
   // create the list of products in the cart
   const listCart = cart.map(item => 
-    <li key={item.id}>
+    <li class="cart-item" key={item.id}>
       {item.amount} x {item.name} €{item.price}
     </li>
   )
 
   return (
-    <div class="cart">
-      <button onClick={() => {clearCart();}}>
+    <div>
+      <button class="cart" onClick={() => {clearCart();}}>
         clear cart
       </button>
       <ul>{listCart}</ul>

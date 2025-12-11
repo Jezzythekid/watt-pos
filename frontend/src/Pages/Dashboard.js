@@ -52,15 +52,21 @@ const Dashboard = () => {
     <div class="Dashboard">
       <p>Welcome {user.username}</p>
       <Categories setCategory={setCategory}/>
-      <Products cart={cart} 
-        setCart={setCart} 
-        category={category} 
-        setTotalPrice={setTotalPrice}/>
-      <Cart cart={cart} 
-        setCart={setCart}
-        totalPrice={totalPrice}
-        setTotalPrice={setTotalPrice}/>
-      <button onClick={submitPurchase}>buy</button>
+      <div class="layout">
+        <Products cart={cart} 
+          setCart={setCart} 
+          category={category} 
+          setTotalPrice={setTotalPrice}/>
+        <div class="cart">
+          <Cart cart={cart} 
+          setCart={setCart}
+          totalPrice={totalPrice}
+          setTotalPrice={setTotalPrice}/>
+          <button class="cart" onClick={submitPurchase}>buy</button>
+        </div>
+      </div>
+      
+      
     </div>
   );  
 }

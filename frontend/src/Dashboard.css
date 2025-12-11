@@ -1,14 +1,149 @@
-ul {
-    list-style-type: none;
-    padding: 0;
+/* Global layout */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #333;
 }
 
-.products {
-    float: left;
-    padding-left: 10%;
+.Dashboard {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
 }
 
+/* Welcome text */
+.Dashboard > p {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Layout wrapper for products + cart */
+.layout {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Left column — cart */
 .cart {
-    float: right;
-    padding-right: 10%;
+  flex: 1;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+/* Right column — products */
+.products {
+  flex: 2;
+}
+
+/* Category row */
+.category ul {
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.category li button {
+  padding: 10px 15px;
+  border: none;
+  background: #e7e7e7;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.category li button:hover {
+  background: #d3d3d3;
+}
+
+/* Product grid */
+.products ul {
+  margin-top: 25px;
+  list-style: none;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);  /* 5 items per row */
+  gap: 15px;                               /* spacing between items */
+}
+
+/* Product card */
+.product-item {
+  background: white;
+  padding: 12px 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-item button {
+  background: #0078ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.product-item button:hover {
+  background: #005fcc;
+}
+
+
+/* Cart styling */
+.cart button.cart {
+  background: #ff4757;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cart button.cart:hover {
+  background: #d92534;
+}
+
+.cart > button.cart:last-of-type {
+  margin-top: 15px;
+  width: 100%;
+  background: #2ecc71;
+}
+
+.cart > button.cart:last-of-type:hover {
+  background: #27ae60;
+}
+
+.cart ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.cart-item {
+  padding: 8px 10px;
+  background: #fafafa;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+/* Total price */
+.cart p {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: right;
 }
