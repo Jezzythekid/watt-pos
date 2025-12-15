@@ -12,6 +12,7 @@ import ProtectedRoute from '../Authentication/ProtectedRoute';
 // import pages
 import Login from "./Login";
 import Dashboard from "./Dashboard";
+import Admin from "./Admin";
 
 // import stylesheet
 import '../App.css';
@@ -26,6 +27,12 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <Dashboard />
+                    </ProtectedRoute>
+                  } />
+          <Route path="/admin"
+                  element={
+                    <ProtectedRoute>
+                      <Admin />
                     </ProtectedRoute>
                   } />
         </Routes>  
