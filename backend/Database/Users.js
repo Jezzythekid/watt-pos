@@ -62,3 +62,17 @@ export async function addNew_db(db_con, username, plain_password) {
         return false;
     }
 }
+
+export async function getAllUsers_db(db_con) {
+    // get all users.
+    try {
+        // query database
+        let query = "SELECT student_number, first_name, last_name, enabled, legal_age, admin FROM POS.users";
+        let [rows] = await db_con.query(query);
+        return rows;
+    } catch (err) {
+        // on error: return null and print error.
+        console.log("error getting users " + err );
+        return null;
+    }
+}

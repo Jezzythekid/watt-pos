@@ -2,6 +2,7 @@ import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
+import { getUsers } from './Users.js';
 import { getProducts, getCategories } from './Products.js';
 import { addPurchase } from './Purchases.js';
 
@@ -69,6 +70,14 @@ app.get("/api/get_products", async function(req, res) {
 
 app.get("/api/get_categories", async function(req, res) {
     var result = await getCategories();
+
+    return res.send((result == null) ? "failed" : result )
+});
+
+// TODO: implement authentication so that unauthorized users
+//  can't use this API
+app.get("/api/get_users", async function(req, res) {
+    var result = await getUsers();
 
     return res.send((result == null) ? "failed" : result )
 });
