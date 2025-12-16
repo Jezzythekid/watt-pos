@@ -1,0 +1,14 @@
+# Git
+.git
+.gitignore
+
+# Node
+node_modules
+npm-debug.log
+
+# Database (CRITICAL)
+database/
+database/mysql/
+
+# OS junk
+.DS_Store

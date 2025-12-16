@@ -13,6 +13,11 @@ RUN npm install axios
 
 #  react-router-dom for routing
 RUN npm install react-router-dom
+
+#  for tables (uses styled-components)
+RUN npm install react-data-table-component styled-components
+
+
 RUN npm install
  
 # Expose the port your app runs on
