@@ -1,5 +1,5 @@
 import { connect_db, disconnect_db } from "./Database/Connection.js";
-import { insertPurchase_db, insertPurchaseItem_db } from "./Database/Purchases.js";
+import { insertPurchase_db, insertPurchaseItem_db, getAllPurchases_db } from "./Database/Purchases.js";
 
 // function to handle purchases
 export async function addPurchase(data) {
@@ -19,4 +19,13 @@ export async function addPurchase(data) {
     // disconnect database
     disconnect_db(db_con);
     return success == null ? null : success;
+}
+
+export async function getAllPurchases() {
+    // connect to database
+    let db_con = await connect_db();
+
+    let result = await getAllPurchases_db(db_con);
+
+    return result;
 }

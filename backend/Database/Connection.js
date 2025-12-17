@@ -17,6 +17,8 @@ export async function connect_db() {
         return null;
     }
 
+    db_con.query("USE POS");
+
     // create database
     await create_POS_database(db_con);
 

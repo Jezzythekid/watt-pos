@@ -4,7 +4,7 @@ import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
 import { getUsers } from './Users.js';
 import { getProducts, getCategories } from './Products.js';
-import { addPurchase } from './Purchases.js';
+import { addPurchase, getAllPurchases } from './Purchases.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -80,6 +80,12 @@ app.get("/api/get_users", async function(req, res) {
     var result = await getUsers();
 
     return res.send((result == null) ? "failed" : result )
+});
+
+app.get("/api/get_purchases", async function(req, res) {
+    var result = await getAllPurchases();
+
+    return res.send((result == null) ? "failed" : result );
 });
 
 app.listen(3000, function(){
