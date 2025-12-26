@@ -12,7 +12,13 @@ import ProtectedRoute from '../Authentication/ProtectedRoute';
 // import pages
 import Login from "./Login";
 import Dashboard from "./Dashboard";
-import Admin from "./Admin";
+
+// import default admin layout
+import AdminLayout from "../Admin/AdminLayout";
+
+// import admin pages
+import Users from "./Admin/Users";
+import Purchases from "./Admin/Purchases";
 
 // import stylesheet
 import '../App.css';
@@ -23,18 +29,27 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/dashboard" 
-                  element={
-                    <ProtectedRoute>
-                      <Dashboard />
-                    </ProtectedRoute>
-                  } />
-          <Route path="/admin"
-                  element={
-                    <ProtectedRoute>
-                      <Admin />
-                    </ProtectedRoute>
-                  } />
+
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } />
+
+          <Route 
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            } >
+            <Route index element={<Navigate to="users" replace />}/>
+            <Route path="users" element={<Users />}/>
+            <Route path="purchases" element={<Purchases />}/>
+          </Route>
+
         </Routes>  
     </AuthProvider>
   );
