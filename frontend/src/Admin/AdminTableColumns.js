@@ -1,22 +1,27 @@
 export const users_collumns = [
     {
         name: 'Studentnumber',
+        key: 'student_number',
         selector: row => row.student_number,
     },
     {
         name: 'Name',
+        key: 'name',
         selector: row => row.name,
     },
     {
         name: 'Enabled',
+        key: 'enabled',
         selector: row => row.enabled,
     },
     {
         name: '18+',
+        key: 'legal_age',
         selector: row => row.legal_age,
     },
     {
         name: 'Admin',
+        key: 'admin',
         selector: row => row.admin,
     }
 ];

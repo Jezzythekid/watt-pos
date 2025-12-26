@@ -1,12 +1,36 @@
-a {
+.navbar {
+    padding: 2%;
+}
+
+.navbar a {
     padding-right: 1%;
 }
 
 .table {
-    padding-left: 2%;
-    padding-right: 2%;
+    padding: 0 2% 0 2%;
+    display: flex;
+    gap: 2rem;          /* space between table and edit panel */
+    align-items: flex-start;
 }
 
-.navbar {
-    padding: 2%;
+.table ul {
+    padding: 0;
+    list-style: none;
+}
+
+.datatable {
+    flex: 1 1 0;            /* table takes more space */
+}
+
+.edit {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 0.5rem;
+}
+
+.edit h2 {
+    margin-top: 0;
 }

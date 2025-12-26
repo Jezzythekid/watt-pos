@@ -3,12 +3,15 @@ import DataTable from 'react-data-table-component';
 const AdminTable = ({columns, data, onRowSelect}) => {
     // default DataTable component for rendering admin data
     return (
-        <div class="table">
+        <div class="datatable">
             <DataTable 
                 columns={columns} 
                 data={data}
+                pagination
                 selectableRows
-                onRowSelect={onRowSelect}
+                selectableRowsSingle
+                selectableRowsHighlight
+                onSelectedRowsChange={onRowSelect}
             />
         </div>
     );

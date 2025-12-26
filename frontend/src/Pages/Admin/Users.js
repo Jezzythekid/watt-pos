@@ -7,6 +7,7 @@ import AdminTable from "../../Admin/AdminTable";
 const Users = () => {
 
     const [data, setData] = useState([]);
+    const [bufRow, setBufRow] = useState(null);
 
     // Function that gets the data from the backend and fills the table
     async function get_users() {
@@ -37,8 +38,35 @@ const Users = () => {
         get_users();
     }, [])
 
+    const rowSelectHandler = ({selectedRows}) => {
+        setBufRow(selectedRows[0] ?? null);
+    };
+
+    // function to generate editable fields
+    const EditTable = users_collumns.map(col => {
+        if (bufRow != null) {
+            return (
+                <li key={col.key}>
+                    <p>{col.name}</p>
+                    <input 
+                        value={bufRow[col.key]}
+                        onChange={e => setBufRow({ ...bufRow, [col.key]: e.target.value})}
+                    />
+                </li>
+            )
+        }
+    })
+
     return (
-        <AdminTable data={data} columns={users_collumns} />
+        <div class="table">
+            <AdminTable data={data} columns={users_collumns} onRowSelect={rowSelectHandler}/>
+            { bufRow && 
+                <div class="edit"> 
+                    <h2>Edit row:</h2>
+                    <ul>{EditTable}</ul>
+                </div>
+            }
+        </div>
     )
 }
 
