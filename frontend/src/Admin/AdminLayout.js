@@ -10,6 +10,7 @@ const AdminLayout = () => {
             <div class="navbar">
                 <NavLink to="/admin/users">Users</NavLink>
                 <NavLink to="/admin/purchases">Purchases</NavLink>
+                <NavLink to="/dashboard">Dashboard</NavLink>
             </div>
             
             <Outlet />
