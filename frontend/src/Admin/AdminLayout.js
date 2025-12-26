@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
+import "../Admin.css"
 
 /* default layout for admin pages 
  * displays a navbar above, that navigates to different (admin) pages 
@@ -6,8 +7,11 @@ import { NavLink, Outlet } from "react-router-dom";
 const AdminLayout = () => {
     return (
         <div>
-            <NavLink to="/admin/users">Users</NavLink>
-            <NavLink to="/admin/purchases">Purchases</NavLink>
+            <div class="navbar">
+                <NavLink to="/admin/users">Users</NavLink>
+                <NavLink to="/admin/purchases">Purchases</NavLink>
+            </div>
+            
             <Outlet />
         </div>
     );
