@@ -5,9 +5,14 @@ export const users_collumns = [
         selector: row => row.student_number,
     },
     {
-        name: 'Name',
-        key: 'name',
-        selector: row => row.name,
+        name: 'First Name',
+        key: 'first_name',
+        selector: row => row.first_name,
+    },
+    {
+        name: 'Last Name',
+        key: 'last_name',
+        selector: row => row.last_name,
     },
     {
         name: 'Enabled',

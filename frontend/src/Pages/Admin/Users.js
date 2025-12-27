@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import axios from 'axios';
+
 import { users_collumns } from "../../Admin/AdminTableColumns"
 
 import AdminTable from "../../Admin/AdminTable";
@@ -19,7 +21,8 @@ const Users = () => {
             // parse data, to fit table
             const new_data = obj.map(user => ({
                 student_number: user.student_number,
-                name: user.first_name + " " + user.last_name,
+                first_name: user.first_name,
+                last_name: user.last_name,
                 enabled: user.enabled,
                 legal_age: user.legal_age,
                 admin: user.admin,
@@ -42,6 +45,35 @@ const Users = () => {
     const rowSelectHandler = ({selectedRows}) => {
         setBufRow(selectedRows[0] ?? null);
     };
+
+    /* 
+     * SubmitEdit updates the selected row in the Database using the backend API.
+     * this is done by sending an POST request using axios.
+     */
+    async function SubmitEdit() {
+        let data = {
+            student_number: bufRow.student_number,
+            new_data: {
+            first_name: bufRow.first_name,
+            last_name: bufRow.last_name,
+            legal_age: bufRow.legal_age,
+            enabled: bufRow.enabled,
+            admin: bufRow.admin
+            }
+        }
+
+        try {
+            let result = await axios.post('http://localhost:3000/api/modify_user', data);
+            if (result.data == "success") { 
+                get_users();
+                setBufRow(null);
+            }
+            else alert('error modifying user');
+        } catch (err) {
+            console.error("error fetching user data " + err);
+        }
+    }
+
 
     /*
      * Function below creates the editable table, to modify the selected row.
@@ -73,6 +105,7 @@ const Users = () => {
                 <div class="edit"> 
                     <h2>Edit row:</h2>
                     <ul>{EditTable}</ul>
+                    <button onClick={SubmitEdit}>Edit user</button>
                 </div>
             }
         </div>
