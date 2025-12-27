@@ -1,4 +1,4 @@
-import { getAllUsers_db } from "./Database/Users.js";
+import { getAllUsers_db, modifyUser_db } from "./Database/Users.js";
 import { connect_db, disconnect_db } from "./Database/Connection.js";
 
 export async function getUsers() {
@@ -10,4 +10,15 @@ export async function getUsers() {
     // disconnect database
     disconnect_db(db_con);
     return data;
+}
+
+export async function modifyUser(student_number, new_data) {
+    let db_con = await connect_db();
+
+    // modify user
+    let result = await modifyUser_db(db_con, student_number, new_data);
+
+    // disconnect database
+    disconnect_db(db_con);
+    return result;
 }

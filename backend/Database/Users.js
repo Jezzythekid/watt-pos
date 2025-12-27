@@ -63,6 +63,30 @@ export async function addNew_db(db_con, username, plain_password) {
     }
 }
 
+export async function modifyUser_db(db_con, student_number, new_data) {
+    let query = 
+        "UPDATE users SET " +
+        "first_name = ?, " +
+        "last_name = ?, " +
+        "legal_age = ?, " +
+        "enabled = ?, " +
+        "admin = ? " +
+        "WHERE student_number = ?";
+
+    try {
+        // modify the user to the new data
+        const [result] = await db_con.query(query, [new_data.first_name, new_data.last_name, new_data.legal_age, new_data.enabled, new_data.admin, student_number]);
+        
+        // check if modify was sucessful
+        if (result.affectedRows != 1) return null;
+        return true;
+    } catch (err) {
+        // on error: return false and print error to console
+        console.log("error modifying user: ", err);
+        return null;
+    }
+}
+
 export async function getAllUsers_db(db_con) {
     // get all users.
     try {

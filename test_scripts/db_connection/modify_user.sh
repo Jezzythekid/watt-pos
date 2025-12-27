@@ -1,0 +1,2 @@
+#!/bin/bash
+curl --header "Content-type: application/json" --data '{"student_number": "654321", "new_data": {"first_name": "New", "last_name": "Name", "legal_age": 1, "enabled": 1, "admin": 0 } }' http://localhost:3000/api/modify_user
