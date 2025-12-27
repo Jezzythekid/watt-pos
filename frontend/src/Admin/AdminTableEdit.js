@@ -32,7 +32,6 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, submit}) => {
         <>
         { bufRow && 
         <div class="edit"> 
-            <h2>Edit:</h2>
             <ul>{EditTable}</ul>
             <button onClick={submit}>Confirm</button>
         </div>
