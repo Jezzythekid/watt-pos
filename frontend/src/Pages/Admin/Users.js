@@ -38,11 +38,16 @@ const Users = () => {
         get_users();
     }, [])
 
+    // set bufRow to the selected row (if selectedRows is not null).
     const rowSelectHandler = ({selectedRows}) => {
         setBufRow(selectedRows[0] ?? null);
     };
 
-    // function to generate editable fields
+    /*
+     * Function below creates the editable table, to modify the selected row.
+     * this is done by mapping the users_collumns object, that is also being used by the datatable
+     * in the future a datatypes can be added to add checkboxes on boolean values
+     */
     const EditTable = users_collumns.map(col => {
         if (bufRow != null) {
             return (
@@ -57,6 +62,10 @@ const Users = () => {
         }
     })
 
+    /*
+     * This component returns the AdminTable and an editable table to modify the selected row
+     * the "bufRow &&" part makes sure that the editable table is only visible when bufRow is not null.
+     */
     return (
         <div class="table">
             <AdminTable data={data} columns={users_collumns} onRowSelect={rowSelectHandler}/>
