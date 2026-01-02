@@ -3,7 +3,7 @@
  * the row selected stored in bufRow
  */
 
-const AdminTableEdit = ({columns, bufRow, setBufRow, edit_row, remove_row}) => {
+const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row}) => {
     
     /*
      * Function below creates the editable table, to modify the selected row.
@@ -25,8 +25,8 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, edit_row, remove_row}) => {
     })
 
     const RemoveRow = () => {
-        if (remove_row == null) return (<></>);
-        return (<button onClick={remove_row}>Remove row</button>);
+        if (onRemove_row == null) return (<></>);
+        return (<button onClick={onRemove_row}>Remove row</button>);
     }
 
     /*
@@ -39,7 +39,7 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, edit_row, remove_row}) => {
         <div class="edit"> 
             <ul>{EditTable}</ul>
             <RemoveRow />
-            <button onClick={edit_row}>Modify row</button>
+            <button onClick={onEdit_row}>Modify row</button>
         </div>
         }
         </>

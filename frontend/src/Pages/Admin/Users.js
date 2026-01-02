@@ -47,10 +47,10 @@ const Users = () => {
     };
 
     /* 
-     * SubmitEdit updates the selected row in the Database using the backend API.
+     * handleEditUser updates the selected row in the Database using the backend API.
      * this is done by sending an POST request using axios.
      */
-    async function SubmitEdit() {
+    async function handleEditUser() {
         let data = {
             student_number: bufRow.student_number,
             new_data: {
@@ -75,10 +75,10 @@ const Users = () => {
     }
 
     /*
-     * removeUser removes the user selected in bufRow.
+     * handleRemoveUser removes the user selected in bufRow.
      * this is done by sending a POST request using axios.
      */
-    async function removeUser(student_number) {
+    async function handleRemoveUser(student_number) {
         let data = {student_number: student_number};
 
         try {
@@ -104,8 +104,8 @@ const Users = () => {
                 columns={users_collumns} 
                 bufRow={bufRow} 
                 setBufRow={setBufRow} 
-                edit_row={SubmitEdit}
-                remove_row={() => removeUser(bufRow?.student_number)}/>
+                onEdit_row={() => handleEditUser()}
+                onRemove_row={() => handleRemoveUser(bufRow?.student_number)}/>
         </div>
     )
 }
