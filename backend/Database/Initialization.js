@@ -59,7 +59,7 @@ export async function create_products_table(db_con) {
                 "product_name varchar(255)," + 
                 "price float," + 
                 "stock int," +
-                "legal_age date," + 
+                "legal_age bool," + 
                 "category_id int," + 
                 "enabled bool," +
                 "PRIMARY KEY (product_id)," +
