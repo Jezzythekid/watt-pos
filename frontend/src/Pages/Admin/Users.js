@@ -74,6 +74,25 @@ const Users = () => {
         }
     }
 
+    /*
+     * removeUser removes the user selected in bufRow.
+     * this is done by sending a POST request using axios.
+     */
+    async function removeUser(student_number) {
+        let data = {student_number: student_number};
+
+        try {
+            let result = await axios.post('http://localhost:3000/api/remove_user', data);
+            if (result.data == "success") { 
+                get_users();
+                setBufRow(null);
+            }
+            else alert('error removing user');
+        } catch (err) {
+            console.error("error removing user " + err);
+        }
+    }
+
     return (
         <div class="table">
             <AdminTable 
@@ -86,7 +105,7 @@ const Users = () => {
                 bufRow={bufRow} 
                 setBufRow={setBufRow} 
                 edit_row={SubmitEdit}
-                remove_row={() => {alert("replace with logic")}}/>
+                remove_row={() => removeUser(bufRow?.student_number)}/>
         </div>
     )
 }
