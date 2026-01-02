@@ -1,5 +1,11 @@
 # Watt point of sale (POS)
 
+Watt Point of Sale to be userd in the wattroom of our lovely assosiation.
+
+## Announcement
+
+I am aware that the code is messy, I am trying not to prematurely optimize. A great code cleanup will happen if the basic functionallity is done
+
 ## Toolchain
 
 - Backend: [node.js](https://nodejs.org) + [express](https://expressjs.com/)
