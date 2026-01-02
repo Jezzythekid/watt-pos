@@ -1,12 +1,55 @@
-- add database
-    - Docker
-    - Create tables
+# MoSCoW Prioritization
 
-- implement backend
-    - jwt JSON Web Tokens for authentication
-    - bind with database
+Below a MoSCoW can be found, this shows the current progress of this project, I'll try to keep it updated as best I can.
 
-- implement frontend
-    - dashboard
-    - settings
-    - administrator screens
+## Must
+
+Features that make up the basic functionality:
+
+- [x] Users must be able to log in
+- [x] Users must be able to view products
+- [ ] Users must be able to see if products are in stock
+- [x] Users must be able to purchase products
+- [ ] Users under 18 must not be able to purchase 18+ products
+- [x] Products must be displayed categorized
+- [ ] Product stock must be updated after each purchase
+- [x] Admins must be able to log in
+- [x] Admins must be able to
+    - [ ] add users
+    - [x] edit users
+    - [x] remove users
+- [ ] Admins must be able to
+    - [ ] add products
+    - [ ] edit products
+    - [ ] remove products
+- [ ] Admins must be able to
+    - [ ] add categories
+    - [ ] edit categories
+    - [ ] remove categories
+- [ ] Admins must be able to generate collection rounds
+- [x] Login credentials must be stored securely (hash + salt)
+
+## Should
+
+Features enhance the experience and is somewhat expected: 
+
+- [ ] Users and admins should be able to log in with NFC
+- [ ] Users should be able to see their recent purchases
+- [ ] Users should be able to see their current balance
+- [ ] Products should have images
+- [ ] Admins should be able to import members in bulk (.csv)
+- [ ] Admins should be able to import/export products in bulk (.csv)
+
+## Could
+
+Features that would exceed expectations: 
+
+- [ ] Admins could set a maximum budget per member
+- [ ] The POS could be connected to Conscribo
+
+## Won’t
+
+Features that are not expected nor needed:
+
+- Users will not be able to pay directly
+- The POS will not be connected to the internet
