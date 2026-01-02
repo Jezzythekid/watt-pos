@@ -85,7 +85,8 @@ const Users = () => {
                 columns={users_collumns} 
                 bufRow={bufRow} 
                 setBufRow={setBufRow} 
-                submit={SubmitEdit}/>
+                edit_row={SubmitEdit}
+                remove_row={() => {alert("replace with logic")}}/>
         </div>
     )
 }
