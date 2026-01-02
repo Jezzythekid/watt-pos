@@ -95,12 +95,36 @@ const Users = () => {
         }
     }
 
-    /* I know the naming of my functions is very unclear, but i will first make everything and do a complete overhaul once i have all functions */
+    /*
+     * handleAddNewUser adds a new user to the database
+     * this is done by sending a POST request using axios.
+     * the password of the user will be the same as the student number
+     * TODO: add change password function
+     */
     async function handleAddNewUser() {
-        alert("function handleAddNewUser is called");
+
+        let data = {
+            username: bufRow.student_number,
+            password: bufRow.student_number
+        };
+
+        try {
+            let result = await axios.post('http://localhost:3000/api/add_user', data);
+            if (result.data == "success") { 
+                get_users();
+                setBufRow(null);
+            }
+            else alert('error adding user');
+        } catch (err) {
+            console.error("error adding user " + err);
+        }
     }
 
-    async function handleAddUser() {
+    /*
+     * handleChangeState changes the state to "Add"
+     * it also sets the bufRow to a row of emtpy strings
+     */
+    async function handleChangeState() {
         let empty_row = {
             student_number:"",
             first_name:"",
@@ -131,7 +155,7 @@ const Users = () => {
                     onRemove_row={() => handleRemoveUser(bufRow?.student_number)}
                     onAddNew_row={() => handleAddNewUser()}/>
             </div>
-            <button onClick={handleAddUser}>Add new User</button>
+            <button onClick={handleChangeState}>Add new User</button>
         </div>
     )
 }
