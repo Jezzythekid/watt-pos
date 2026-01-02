@@ -87,6 +87,23 @@ export async function modifyUser_db(db_con, student_number, new_data) {
     }
 }
 
+export async function removeUser_db(db_con, student_number) {
+    let query = "DELETE FROM users WHERE student_number = ?";
+
+    try {
+        // modify the user to the new data
+        const [result] = await db_con.query(query, [student_number]);
+        
+        // check if modify was sucessful
+        if (result.affectedRows != 1) return null;
+        return true;
+    } catch (err) {
+        // on error: return false and print error to console
+        console.log("error removing user: ", err);
+        return null;
+    }
+}
+
 export async function getAllUsers_db(db_con) {
     // get all users.
     try {

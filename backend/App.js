@@ -2,7 +2,7 @@ import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
-import { getUsers, modifyUser } from './Users.js';
+import { getUsers, modifyUser, removeUser } from './Users.js';
 import { getProducts, getCategories } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
 
@@ -59,6 +59,22 @@ app.post("/api/modify_user", async function(req, res){
 
     // Add user to database
     var result = await modifyUser(data.student_number, data.new_data);
+
+    return res.send((result != null) ? "success" : "failed");
+});
+
+app.post("/api/remove_user", async function(req, res){
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    console.log("student_number: " + data.student_number);
+
+    // Add user to database
+    var result = await removeUser(data.student_number);
 
     return res.send((result != null) ? "success" : "failed");
 });
