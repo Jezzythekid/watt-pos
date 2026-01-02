@@ -95,17 +95,20 @@ const Users = () => {
 
     return (
         <div class="table">
-            <AdminTable 
-                data={data} 
-                columns={users_collumns} 
-                onRowSelect={rowSelectHandler}/>
+            <div class="table-row">
+                <AdminTable 
+                    data={data} 
+                    columns={users_collumns} 
+                    onRowSelect={rowSelectHandler}/>
 
-            <AdminTableEdit 
-                columns={users_collumns} 
-                bufRow={bufRow} 
-                setBufRow={setBufRow} 
-                onEdit_row={() => handleEditUser()}
-                onRemove_row={() => handleRemoveUser(bufRow?.student_number)}/>
+                <AdminTableEdit 
+                    columns={users_collumns} 
+                    bufRow={bufRow} 
+                    setBufRow={setBufRow} 
+                    onEdit_row={() => handleEditUser()}
+                    onRemove_row={() => handleRemoveUser(bufRow?.student_number)}/>
+            </div>
+            <button>Add new User</button>
         </div>
     )
 }

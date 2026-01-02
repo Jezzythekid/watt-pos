@@ -7,7 +7,15 @@
 }
 
 .table {
-    padding: 0 2% 0 2%;
+    padding: 0 2%;
+    gap: 1.5rem;
+}
+
+.table button {
+    margin-top: 1%;
+}
+
+.table-row {
     display: flex;
     gap: 2rem;          /* space between table and edit panel */
     align-items: flex-start;
