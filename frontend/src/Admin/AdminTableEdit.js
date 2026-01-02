@@ -3,7 +3,7 @@
  * the row selected stored in bufRow
  */
 
-const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row}) => {
+const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row, onAddNew_row, state}) => {
     
     /*
      * Function below creates the editable table, to modify the selected row.
@@ -24,9 +24,25 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row}) 
         )
     })
 
-    const RemoveRow = () => {
+    const EditRowButton = () => {
+        if (onEdit_row == null) return (<></>);
+        if (state != "Edit") return (<></>);
+
+        return (<button onClick={onEdit_row}>Modify row</button>)
+    }
+
+    const RemoveRowButton = () => {
         if (onRemove_row == null) return (<></>);
+        if (state != "Edit") return (<></>);
+
         return (<button onClick={onRemove_row}>Remove row</button>);
+    }
+
+    const AddNewRowButton = () => {
+        if (onAddNew_row == null) return (<></>);
+        if (state != "Add") return (<></>);
+
+        return (<button onClick={onAddNew_row}>Add new row</button>)
     }
 
     /*
@@ -38,8 +54,9 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row}) 
         { bufRow && 
         <div class="edit"> 
             <ul>{EditTable}</ul>
-            <RemoveRow />
-            <button onClick={onEdit_row}>Modify row</button>
+            <RemoveRowButton />
+            <EditRowButton />
+            <AddNewRowButton />
         </div>
         }
         </>

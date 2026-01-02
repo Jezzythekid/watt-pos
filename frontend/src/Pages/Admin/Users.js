@@ -10,6 +10,7 @@ const Users = () => {
 
     const [data, setData] = useState([]);
     const [bufRow, setBufRow] = useState(null);
+    const [editState, setEditState] = useState("Edit");
 
     // Function that gets the data from the backend and fills the table
     async function get_users() {
@@ -44,6 +45,7 @@ const Users = () => {
     // set bufRow to the selected row (if selectedRows is not null).
     const rowSelectHandler = ({selectedRows}) => {
         setBufRow(selectedRows[0] ?? null);
+        setEditState("Edit");
     };
 
     /* 
@@ -93,6 +95,25 @@ const Users = () => {
         }
     }
 
+    /* I know the naming of my functions is very unclear, but i will first make everything and do a complete overhaul once i have all functions */
+    async function handleAddNewUser() {
+        alert("function handleAddNewUser is called");
+    }
+
+    async function handleAddUser() {
+        let empty_row = {
+            student_number:"",
+            first_name:"",
+            last_name:"",
+            enabled:"",
+            legal_age:"",
+            admin:""
+        };
+
+        setBufRow(empty_row);
+        setEditState("Add");
+    }
+
     return (
         <div class="table">
             <div class="table-row">
@@ -105,10 +126,12 @@ const Users = () => {
                     columns={users_collumns} 
                     bufRow={bufRow} 
                     setBufRow={setBufRow} 
+                    state={editState}
                     onEdit_row={() => handleEditUser()}
-                    onRemove_row={() => handleRemoveUser(bufRow?.student_number)}/>
+                    onRemove_row={() => handleRemoveUser(bufRow?.student_number)}
+                    onAddNew_row={() => handleAddNewUser()}/>
             </div>
-            <button>Add new User</button>
+            <button onClick={handleAddUser}>Add new User</button>
         </div>
     )
 }
