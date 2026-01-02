@@ -19,6 +19,7 @@ import AdminLayout from "../Admin/AdminLayout";
 // import admin pages
 import Users from "./Admin/Users";
 import Purchases from "./Admin/Purchases";
+import Products from "./Admin/Products";
 
 // import stylesheet
 import '../App.css';
@@ -48,6 +49,7 @@ export default function App() {
             <Route index element={<Navigate to="users" replace />}/>
             <Route path="users" element={<Users />}/>
             <Route path="purchases" element={<Purchases />}/>
+            <Route path="products" element={<Products />}/>
           </Route>
 
         </Routes>  

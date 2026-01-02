@@ -61,3 +61,41 @@ export const purchases_collumns = [
         selector: row => row.total_price,
     },
 ];
+
+export const products_columns = [
+    {
+        name: "Product ID",
+        key: "id",
+        selector: row => row.id,
+    },
+    {
+        name: "Product",
+        key: "name",
+        selector: row => row.name,
+    },
+    {
+        name: "Price",
+        key: "price",
+        selector: row => row.price,
+    },
+    {
+        name: "Stock",
+        key: "stock",
+        selector: row => row.stock,
+    },
+    {
+        name: "18+",
+        key: "legal_age",
+        selector: row => row.legal_age,
+    },
+    {
+        name: "Category ID",
+        key: "category_id",
+        selector: row => row.category_id,
+    },
+    {
+        name: "Enabled",
+        key: "enabled",
+        selector: row => row.enabled,
+    }
+];
