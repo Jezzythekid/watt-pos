@@ -59,7 +59,9 @@ export function Products({ cart, setCart, category, setTotalPrice }) {
       <button onClick={() => {addToCart(product.product_id, product.product_name, product.price);}}>
         Add to cart
       </button>
-      {product.product_name} €{product.price}
+      {product.product_name} <br/>
+      €{product.price} <br/>
+      {product.stock > 0 ? "" : "Out of stock"}
     </li>
   )
 

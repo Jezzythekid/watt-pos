@@ -8,7 +8,7 @@ Features that make up the basic functionality:
 
 - [x] Users must be able to log in
 - [x] Users must be able to view products
-- [ ] Users must be able to see if products are in stock
+- [x] Users must be able to see if products are in stock
 - [x] Users must be able to purchase products
 - [ ] Users under 18 must not be able to purchase 18+ products
 - [x] Products must be displayed categorized
