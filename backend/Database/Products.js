@@ -22,6 +22,22 @@ export async function getProducts_db(db_con, category) {
     }
 }
 
+export async function decreaseStock_db(db_con, product_name, amount) {
+    let query = 
+        "UPDATE products SET stock = stock - ? " +
+        "WHERE product_name = ? ";
+
+    try {
+        let [result] = await db_con.query(query, [amount, product_name]);
+        // check if modify was sucessful
+        if (result.affectedRows != 1) return null;
+        return true;
+    } catch (err) {
+        console.log("error decreasing stock of product: " + product_name + " " + err);
+        return null;
+    }
+}
+
 export async function getCategories_db(db_con) {
     if (!db_con) {
         console.log("Error: database connection is undefined");

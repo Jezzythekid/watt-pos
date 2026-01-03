@@ -1,4 +1,5 @@
 import { connect_db, disconnect_db } from "./Database/Connection.js";
+import { decreaseStock_db } from "./Database/Products.js";
 import { insertPurchase_db, insertPurchaseItem_db, getAllPurchases_db } from "./Database/Purchases.js";
 
 // function to handle purchases
@@ -13,6 +14,11 @@ export async function addPurchase(data) {
     let success = null;
     for (const product of data.products) {
         success = await insertPurchaseItem_db(db_con, purchase_id, product.name, product.amount);
+        if (success == null) return null;
+    }
+
+    for (const product of data.products) {
+        success = await decreaseStock_db(db_con, product.name, product.amount);
         if (success == null) return null;
     }
 
