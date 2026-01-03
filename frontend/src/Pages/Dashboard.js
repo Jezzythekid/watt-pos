@@ -66,6 +66,7 @@ const Dashboard = () => {
         </div>
       </div>
       <button onClick={ () => navigate("/admin") }>Admin</button>
+      <button onClick={ () => navigate("/login") }>Log Out</button>
     </div>
   );  
 }
