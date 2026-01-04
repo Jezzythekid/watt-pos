@@ -22,7 +22,7 @@ export async function getProducts_db(db_con, category) {
     }
 }
 
-export async function modifyProduct_db(db_con, product_name, modified_product) {
+export async function modifyProduct_db(db_con, product_id, modified_product) {
     let query =
         "UPDATE products SET " +
         "product_name = ?, " +
@@ -31,7 +31,7 @@ export async function modifyProduct_db(db_con, product_name, modified_product) {
         "legal_age = ?, " +
         "category_id = ?, " +
         "enabled = ? " +
-        "WHERE product_name = ?";
+        "WHERE product_id = ?";
     
     try {
         // query database
@@ -42,7 +42,7 @@ export async function modifyProduct_db(db_con, product_name, modified_product) {
             modified_product.legal_age, 
             modified_product.category_id, 
             modified_product.enabled,
-            product_name
+            product_id
         ])
 
         // check if modify was sucessful

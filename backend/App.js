@@ -78,7 +78,7 @@ app.post("/api/modify_product", async function(req, res){
     var data = JSON.parse(data);
 
     // Add user to database
-    var result = await modifyProduct(data.product_name, data.modified_product);
+    var result = await modifyProduct(data.product_id, data.modified_product);
 
     return res.send((result != null) ? "success" : "failed");
 })

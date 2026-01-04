@@ -31,13 +31,13 @@ export async function getProducts(category) {
     return products;
 };
 
-export async function modifyProduct(product_name, modified_product) {
+export async function modifyProduct(product_id, modified_product) {
     // Connect to database
     var db_con = await connect_db();
     if (db_con == null) return false;
 
     // modify product
-    let result = await modifyProduct_db(db_con, product_name, modified_product);
+    let result = await modifyProduct_db(db_con, product_id, modified_product);
     
     disconnect_db(db_con);
     return result;
