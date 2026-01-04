@@ -15,7 +15,7 @@ Features that make up the basic functionality:
 - [x] Product stock must be updated after each purchase
 - [x] Admins must be able to log in
 - [x] Admins must be able to
-    - [ ] add users
+    - [x] add users
     - [x] edit users
     - [x] remove users
 - [x] Admins must be able to
