@@ -120,3 +120,15 @@ export const products_columns = [
         selector: row => row.enabled,
     }
 ];
+
+export const overview_columns = [
+    {
+        name: "Student Number",
+        selector: row => row.student_number,
+    },
+    {
+        name: "Total spend",
+        // TODO: delegate rounding to backend
+        selector: row => Number(row.total).toFixed(2),
+    }
+];
