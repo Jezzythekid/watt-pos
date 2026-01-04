@@ -22,6 +22,39 @@ export async function getProducts_db(db_con, category) {
     }
 }
 
+export async function modifyProduct_db(db_con, product_name, modified_product) {
+    let query =
+        "UPDATE products SET " +
+        "product_name = ?, " +
+        "price = ?, " +
+        "stock = ?, " +
+        "legal_age = ?, " +
+        "category_id = ?, " +
+        "enabled = ? " +
+        "WHERE product_name = ?";
+    
+    try {
+        // query database
+        let [result] = await db_con.query(query, [
+            modified_product.product_name, 
+            modified_product.price, 
+            modified_product.stock, 
+            modified_product.legal_age, 
+            modified_product.category_id, 
+            modified_product.enabled,
+            product_name
+        ])
+
+        // check if modify was sucessful
+        if (result.affectedRows != 1) return null;
+        return true;
+
+    } catch (err) {
+        console.log("Error modifying product " + product_name + ": " + err);
+        return null;
+    }
+}
+
 export async function decreaseStock_db(db_con, product_name, amount) {
     let query = 
         "UPDATE products SET stock = stock - ? " +

@@ -1,5 +1,5 @@
 import { connect_db,  disconnect_db } from './Database/Connection.js'
-import { getProducts_db, getCategories_db } from './Database/Products.js'
+import { getProducts_db, getCategories_db, modifyProduct_db } from './Database/Products.js'
 
 /* loginUser(username, password)
  * function connects to the database and returns all products  
@@ -10,6 +10,7 @@ export async function getCategories() {
 
     // Check if username exsist
     let categories = await getCategories_db(db_con);
+    // TODO: fix early return
     if (categories == null) return false;
     
     disconnect_db(db_con);
@@ -23,8 +24,21 @@ export async function getProducts(category) {
 
     // Check if username exsist
     let products = await getProducts_db(db_con, category);
+    // TODO: fix early return
     if (products == null) return false;
     
     disconnect_db(db_con);
     return products;
 };
+
+export async function modifyProduct(product_name, modified_product) {
+    // Connect to database
+    var db_con = await connect_db();
+    if (db_con == null) return false;
+
+    // modify product
+    let result = await modifyProduct_db(db_con, product_name, modified_product);
+    
+    disconnect_db(db_con);
+    return result;
+}
