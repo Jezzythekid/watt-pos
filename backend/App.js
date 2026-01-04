@@ -5,6 +5,7 @@ import { loginUser, addUser } from './Authentication.js';
 import { getUsers, modifyUser, removeUser } from './Users.js';
 import { getProducts, getCategories, modifyProduct, addProduct, removeProduct } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
+import { getOverview } from './CollectionRounds.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -177,6 +178,12 @@ app.get("/api/get_purchases", async function(req, res) {
 
     return res.send((result == null) ? "failed" : result );
 });
+
+app.get("/api/get_total_overview", async function(req, res) {
+    var result = await getOverview();
+
+    return res.send(result);
+})
 
 app.listen(3000, function(){
     console.log('Listening on port 3000');
