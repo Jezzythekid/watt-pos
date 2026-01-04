@@ -34,7 +34,7 @@ const Products = () => {
             setData(new_data);
             
         } catch (err) {
-            console.error("error fetching user data " + err);
+            console.error("error fetching product data " + err);
             setData([]);
         }
     }
@@ -49,6 +49,10 @@ const Products = () => {
         setEditState("Edit");
     }
 
+    /* 
+     * handleEditProduct updates the selected row in the Database using the backend API.
+     * this is done by sending an POST request using axios.
+     */
     async function handleEditProduct() {
         // setup data packet
         let data =  {
@@ -75,6 +79,69 @@ const Products = () => {
         }
     }
 
+    /*
+     * handleRemoveProduct removes the product selected in bufRow.
+     * this is done by sending a POST request using axios.
+     */
+    async function handleRemoveProduct(product_id) {
+        let data = {product_id: product_id};
+
+        try {
+            let result = await axios.post('http://localhost:3000/api/remove_product', data);
+            if (result.data == "success") { 
+                get_products();
+                setBufRow(null);
+            }
+            else alert('error removing product');
+        } catch (err) {
+            console.error("error removing product " + err);
+        }
+    }
+
+    /*
+     * handleAddNewProduct adds a new product to the database
+     * this is done by sending a POST request using axios.
+     */
+    async function handleAddNewProduct() {
+        let data = {
+            product_name: bufRow.name,
+            price: bufRow.price,
+            stock: bufRow.stock,
+            legal_age: bufRow.legal_age,
+            category_id: bufRow.category_id,
+            enabled: bufRow.enabled
+        };
+
+        try {
+            let result = await axios.post('http://localhost:3000/api/add_product', data);
+            if (result.data == "success") { 
+                get_products();
+                setBufRow(null);
+            }
+            else alert('error adding product');
+        } catch (err) {
+            console.error("error adding product " + err);
+        }
+    }
+
+    /*
+     * handleChangeState changes the state to "Add"
+     * it also sets the bufRow to a row of emtpy strings
+     */
+    async function handleChangeState() {
+        let empty_row = {
+            product_name: "",
+            price: "",
+            stock: "",
+            legal_age: "",
+            category_id: "",
+            enabled: ""
+        };
+
+        setBufRow(empty_row);
+        setEditState("Add");
+    }
+
     return (
         <div class="table">
             <div class="table-row">
@@ -88,8 +155,11 @@ const Products = () => {
                 bufRow={bufRow} 
                 setBufRow={setBufRow} 
                 state={editState}
-                onEdit_row={() => handleEditProduct()}/>
+                onEdit_row={() => handleEditProduct()}
+                onRemove_row={() => handleRemoveProduct(bufRow?.id)}
+                onAddNew_row={() => handleAddNewProduct()}/>
             </div>
+            <button onClick={handleChangeState}>Add new Product</button>
         </div>
     )
 }
