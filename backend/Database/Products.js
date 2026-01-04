@@ -77,6 +77,19 @@ export async function addProduct_db(db_con, new_product) {
     }
 }
 
+export async function removeProduct_db(db_con, product_id) {
+    let query = "DELETE FROM products WHERE product_id = ?";
+
+    try {
+        let [result] = await db_con.query(query, [product_id]);
+
+        if (result.affectedRows != 1) throw "Error in query: " + query + "\naffected rows: " + result.affectedRows;
+        return true;
+    } catch (err) {
+        console.log("Error removing product " + err);
+    }
+}
+
 export async function decreaseStock_db(db_con, product_name, amount) {
     let query = 
         "UPDATE products SET stock = stock - ? " +
