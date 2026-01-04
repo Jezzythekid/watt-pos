@@ -50,7 +50,7 @@ export async function modifyProduct_db(db_con, product_id, modified_product) {
         return true;
 
     } catch (err) {
-        console.log("Error modifying product " + product_name + ": " + err);
+        console.log("Error modifying product " + product_id + ": " + err);
         return null;
     }
 }
