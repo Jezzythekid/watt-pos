@@ -55,6 +55,28 @@ export async function modifyProduct_db(db_con, product_id, modified_product) {
     }
 }
 
+export async function addProduct_db(db_con, new_product) {
+    let query =
+        "INSERT INTO products (product_name, price, stock, legal_age, category_id, enabled) " +
+        "VALUES (?, ?, ?, ?, ?, ?)";
+
+    try {
+        let [result] = await db_con.query(query, [
+            new_product.product_name,
+            new_product.price,
+            new_product.stock,
+            new_product.legal_age,
+            new_product.category_id,
+            new_product.enabled
+        ])
+
+        if (result.affectedRows != 1) throw "Error in query: " + query + "\naffected rows: " + result.affectedRows;
+        return true;
+    } catch (err) {
+        console.log("Error adding product " + err);
+    }
+}
+
 export async function decreaseStock_db(db_con, product_name, amount) {
     let query = 
         "UPDATE products SET stock = stock - ? " +

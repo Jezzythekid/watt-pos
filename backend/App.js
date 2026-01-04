@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
 import { getUsers, modifyUser, removeUser } from './Users.js';
-import { getProducts, getCategories, modifyProduct } from './Products.js';
+import { getProducts, getCategories, modifyProduct, addProduct } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
 
 const app = express();
@@ -61,6 +61,26 @@ app.post("/api/modify_user", async function(req, res){
     var result = await modifyUser(data.student_number, data.new_data);
 
     return res.send((result != null) ? "success" : "failed");
+});
+
+/*
+ * POST API handler that adds a product to the database
+ * data should contain an object of the new product: 
+ *   (product_name, price, stock, legal_age, category_id, enabled) 
+ */
+
+app.post("/api/add_product", async function(req, res) {
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request to add product: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    // Add user to database
+    var result = await addProduct(data);
+
+    return res.send(result ? "success" : "failed");
 });
 
 /*

@@ -1,0 +1,2 @@
+#!/bin/bash
+curl --header "Content-type: application/json" --data '{"product_name": "New Product", "price": 6.99, "stock": 25, "legal_age": 0, "category_id": 1, "enabled": 1}' http://localhost:3000/api/add_product

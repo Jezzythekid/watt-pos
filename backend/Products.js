@@ -1,5 +1,5 @@
 import { connect_db,  disconnect_db } from './Database/Connection.js'
-import { getProducts_db, getCategories_db, modifyProduct_db } from './Database/Products.js'
+import { getProducts_db, getCategories_db, modifyProduct_db, addProduct_db } from './Database/Products.js'
 
 /* loginUser(username, password)
  * function connects to the database and returns all products  
@@ -38,6 +38,18 @@ export async function modifyProduct(product_id, modified_product) {
 
     // modify product
     let result = await modifyProduct_db(db_con, product_id, modified_product);
+    
+    disconnect_db(db_con);
+    return result;
+}
+
+export async function addProduct(new_product) {
+    // Connect to database
+    var db_con = await connect_db();
+    if (db_con == null) return false;
+
+    // modify product
+    let result = await addProduct_db(db_con, new_product);
     
     disconnect_db(db_con);
     return result;
