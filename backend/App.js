@@ -104,9 +104,8 @@ app.post("/api/modify_product", async function(req, res){
 })
 
 /*
- * POST API handler that adds a product to the database
- * data should contain an object of the new product: 
- *   (product_name, price, stock, legal_age, category_id, enabled) 
+ * POST API handler that removes a product from the database
+ * data should contain the id product:  
  */
 app.post("/api/remove_product", async function(req, res) {
     // convert data to stringified JSON
