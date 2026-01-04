@@ -20,7 +20,7 @@ Features that make up the basic functionality:
     - [x] remove users
 - [ ] Admins must be able to
     - [ ] add products
-    - [ ] edit products
+    - [x] edit products
     - [ ] remove products
 - [ ] Admins must be able to
     - [ ] add categories
