@@ -18,10 +18,10 @@ Features that make up the basic functionality:
     - [ ] add users
     - [x] edit users
     - [x] remove users
-- [ ] Admins must be able to
-    - [ ] add products
+- [x] Admins must be able to
+    - [x] add products
     - [x] edit products
-    - [ ] remove products
+    - [x] remove products
 - [ ] Admins must be able to
     - [ ] add categories
     - [ ] edit categories
