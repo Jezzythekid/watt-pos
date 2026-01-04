@@ -116,7 +116,7 @@ app.post("/api/remove_product", async function(req, res) {
     // parsing JSON data
     var data = JSON.parse(data);
 
-    // Add user to database
+    // Removing user from database
     var result = await removeProduct(data.product_id);
 
     return res.send(result ? "success" : "failed");
