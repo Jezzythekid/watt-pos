@@ -11,6 +11,7 @@ const AdminLayout = () => {
                 <NavLink to="/admin/users">Users</NavLink>
                 <NavLink to="/admin/purchases">Purchases</NavLink>
                 <NavLink to="/admin/products">Products</NavLink>
+                <NavLink to="/admin/collection_rounds">Collection Rounds</NavLink>
                 <NavLink to="/dashboard">Dashboard</NavLink>
             </div>
             
