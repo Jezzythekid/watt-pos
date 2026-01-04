@@ -8,6 +8,7 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row, o
     /*
      * Function below creates the editable table, to modify the selected row.
      * this is done by mapping the users_collumns object, that is also being used by the datatable
+     * inputs in columns that are marked as readonly, will be disabled
      * in the future a datatypes can be added to add checkboxes on boolean values
      */
     const EditTable = columns.map(col => {
@@ -17,6 +18,7 @@ const AdminTableEdit = ({columns, bufRow, setBufRow, onEdit_row, onRemove_row, o
         <li key={col.key}>
             <p>{col.name}</p>
             <input 
+                disabled={col.read_only}
                 value={bufRow[col.key]}
                 onChange={e => setBufRow({ ...bufRow, [col.key]: e.target.value})}
             />
