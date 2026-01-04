@@ -1,18 +1,49 @@
 .navbar {
-    padding: 2%;
+    padding: 1rem 2rem;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    margin-bottom:1em;
 }
 
+.navbar ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    margin-right: 1rem;
+}
+
+/* push last item to the right */
+.navbar li:last-child {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* make entire box clickable */
 .navbar a {
-    padding-right: 1%;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    color: #333;
+    border-radius: 4px;
+}
+
+/* hover background */
+.navbar a:hover {
+    background-color: #e0e0e0;
 }
 
 .table {
-    padding: 0 2%;
+    padding: 0 2em;
     gap: 1.5rem;
 }
 
 .table button {
-    margin-top: 1%;
+    margin-top: 1em;
 }
 
 .table-row {
@@ -39,5 +70,5 @@
     text-align: right;
     gap: 0.5rem;
     background-color: white;
-    padding: 0% 2% 2% 2%;
+    padding: 0 2em 2em 2em;
 }

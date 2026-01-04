@@ -40,7 +40,9 @@ const Purchases = () => {
     }, [])
 
     return (
+        <div class="table">
         <AdminTable data={data} columns={purchases_collumns} />
+        </div>
     )
 }
 

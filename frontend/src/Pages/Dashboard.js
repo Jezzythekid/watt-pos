@@ -65,8 +65,10 @@ const Dashboard = () => {
           <button class="cart" onClick={submitPurchase}>buy</button>
         </div>
       </div>
-      <button onClick={ () => navigate("/admin") }>Admin</button>
-      <button onClick={ () => navigate("/login") }>Log Out</button>
+      <div class="dashboard-actions">
+        <button class="admin-btn" onClick={ () => navigate("/admin") }>Admin</button>
+        <button class="logout-btn" onClick={ () => navigate("/login") }>Log Out</button>
+      </div>
     </div>
   );  
 }

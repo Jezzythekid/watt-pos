@@ -6,17 +6,19 @@ import "../Admin.css"
  */
 const AdminLayout = () => {
     return (
-        <div>
-            <div class="navbar">
-                <NavLink to="/admin/users">Users</NavLink>
-                <NavLink to="/admin/purchases">Purchases</NavLink>
-                <NavLink to="/admin/products">Products</NavLink>
-                <NavLink to="/admin/collection_rounds">Collection Rounds</NavLink>
-                <NavLink to="/dashboard">Dashboard</NavLink>
-            </div>
-            
-            <Outlet />
+        <>
+        <div class="navbar">
+            <ul>
+            <li><NavLink to="/admin/users">Users</NavLink></li>
+            <li><NavLink to="/admin/products">Products</NavLink></li>
+            <li><NavLink to="/admin/purchases">Purchases</NavLink></li>
+            <li><NavLink to="/admin/collection_rounds">Collection Rounds</NavLink></li>
+            <li><NavLink to="/dashboard">Back to Dashboard</NavLink></li>
+            </ul>
         </div>
+        
+        <Outlet />
+        </>
     );
 };
 

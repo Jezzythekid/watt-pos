@@ -31,8 +31,8 @@ const CollectionRounds = () => {
     
     return (
         <div class="table">
-            <button onClick={() => {get_overview()}}>Generate Overview</button>
             <AdminTable data={data} columns={overview_columns} />
+            <button onClick={() => {get_overview()}}>Generate Overview</button>
         </div>
     )
 }
