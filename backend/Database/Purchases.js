@@ -38,7 +38,7 @@ export async function insertPurchaseItem_db(db_con, purchase_id, product_name, a
 }
 
 export async function getAllPurchases_db(db_con) {
-    let query = "SELECT i.purchase_id, p.timestamp, i.product_name, i.amount, i.price, i.subtotal_price, p.total_price " +
+    let query = "SELECT i.purchase_id, p.user_id, p.timestamp, i.product_name, i.amount, i.price, i.subtotal_price, p.total_price " +
                 "FROM purchases AS p INNER JOIN purchase_items AS i ON p.purchase_id = i.purchase_id " +
                 "ORDER BY p.purchase_id";
 

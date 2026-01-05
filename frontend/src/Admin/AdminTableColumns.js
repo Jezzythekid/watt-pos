@@ -51,6 +51,10 @@ export const purchases_collumns = [
         selector: row => row.purchase_id,
     },
     {
+        name: 'Student ID',
+        selector: row => row.student_id,
+    },
+    {
         name: 'Timestamp',
         selector: row => row.timestamp,
     },

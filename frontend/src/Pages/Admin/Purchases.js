@@ -18,6 +18,7 @@ const Purchases = () => {
             // parse data, to fit table
             const new_data = obj.map(pur => ({
                 purchase_id: pur.purchase_id,
+                student_id: pur.user_id,
                 timestamp: pur.timestamp,
                 product_name: pur.product_name,
                 amount: pur.amount,
