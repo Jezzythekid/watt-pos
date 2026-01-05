@@ -102,8 +102,7 @@ export async function create_purchase_items_table(db_con) {
                 "price float," + 
                 "amount int," +
                 "subtotal_price float," +
-                "FOREIGN KEY (purchase_id) REFERENCES POS.purchases(purchase_id)," +
-                "FOREIGN KEY (product_id) REFERENCES POS.products(product_id))";
+                "FOREIGN KEY (purchase_id) REFERENCES POS.purchases(purchase_id))";
         
         await db_con.query(query);
     } catch (err) {
