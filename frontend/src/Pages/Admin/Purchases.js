@@ -20,12 +20,15 @@ const Purchases = () => {
                 purchase_id: pur.purchase_id,
                 student_id: pur.user_id,
                 timestamp: pur.timestamp,
-                product_name: pur.product_name,
-                amount: pur.amount,
-                price: pur.price,
-                subtotal_price: pur.subtotal_price,
-                total_price: pur.total_price
-            }));
+                total_price: pur.total_price,
+                products: pur.products.map(prod => ({
+                    product_name: prod.product_name,
+                    amount: prod.amount,
+                    price: prod.price,
+                    subtotal_price: prod.subtotal_price,
+                    }))
+                })
+            );
 
             setData(new_data);
             
@@ -40,9 +43,40 @@ const Purchases = () => {
         get_purchases();
     }, [])
 
+    const ExpandedRow = ({data}) => {
+        let productList = data.products.map(product =>
+            <tr key={product.product_name}>
+                <td>{product.amount}</td>
+                <td>{product.product_name}</td>
+                <td>€{product.price}</td>
+                <td>€{product.subtotal_price}</td>
+            </tr>
+        )
+
+        return (
+            <table class="expanded-content">
+                <thead>
+                <tr>
+                    <th>Amount</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                    {productList}
+                </tbody>
+            </table>
+        )
+    }
+
     return (
         <div class="table">
-        <AdminTable data={data} columns={purchases_collumns} />
+        <AdminTable 
+            data={data} 
+            columns={purchases_collumns} 
+            enableExpandableRows={true}
+            expandableRowsComponent={ExpandedRow}/>
         </div>
     )
 }

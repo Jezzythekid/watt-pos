@@ -1,9 +1,14 @@
 import DataTable from 'react-data-table-component';
 
-const AdminTable = ({columns, data, onRowSelect}) => {
-    // default DataTable component for rendering admin data
+const AdminTable = ({columns, data, onRowSelect, enableExpandableRows, expandableRowsComponent}) => {
+    /* 
+     * default DataTable component for rendering admin data
+     * and showing expandable rows if enabled
+     */
+
     return (
         <div class="datatable">
+            {/* <CustomDataTable /> */}
             <DataTable 
                 columns={columns} 
                 data={data}
@@ -12,6 +17,8 @@ const AdminTable = ({columns, data, onRowSelect}) => {
                 selectableRowsSingle
                 selectableRowsHighlight
                 onSelectedRowsChange={onRowSelect}
+                expandableRows={enableExpandableRows}
+                expandableRowsComponent={expandableRowsComponent}
             />
         </div>
     );

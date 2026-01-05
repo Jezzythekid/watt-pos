@@ -42,9 +42,9 @@
     gap: 1.5rem;
 }
 
-.table button {
+/* .table button {
     margin-top: 1em;
-}
+} */
 
 .table-row {
     display: flex;
@@ -60,6 +60,14 @@
 
 .datatable {
     flex: 1 1 0;            /* table takes more space */
+}
+
+.expanded-content {
+    padding: 1em;
+}
+
+.expanded-content tr td{
+    padding: 1em;
 }
 
 .edit {

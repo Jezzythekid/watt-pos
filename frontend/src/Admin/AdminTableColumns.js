@@ -59,22 +59,6 @@ export const purchases_collumns = [
         selector: row => row.timestamp,
     },
     {
-        name: 'Product',
-        selector: row => row.product_name,
-    },
-    {
-        name: 'Amount',
-        selector: row => row.amount,
-    },
-    {
-        name: 'Price',
-        selector: row => row.price,
-    },
-    {
-        name: 'Subtotal price',
-        selector: row => row.subtotal_price,
-    },
-    {
         name: 'Total price',
         selector: row => row.total_price,
     },

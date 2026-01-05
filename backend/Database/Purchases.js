@@ -38,15 +38,28 @@ export async function insertPurchaseItem_db(db_con, purchase_id, product_name, a
 }
 
 export async function getAllPurchases_db(db_con) {
-    let query = "SELECT i.purchase_id, p.user_id, p.timestamp, i.product_name, i.amount, i.price, i.subtotal_price, p.total_price " +
-                "FROM purchases AS p INNER JOIN purchase_items AS i ON p.purchase_id = i.purchase_id " +
-                "ORDER BY p.purchase_id";
+    let query = "SELECT purchase_id, user_id, timestamp, total_price " +
+                "FROM purchases ORDER BY purchase_id";
 
     try {
         let [result] = await db_con.query(query);
         return result;
     } catch (err) {
         console.log("Error getting purchases " + err);
+        return null;
+    }
+}
+
+export async function getAllPurchaseItems_db(db_con, purchase_id) {
+    let query = "SELECT i.product_name, i.amount, i.price, i.subtotal_price " +
+                "FROM purchases AS p INNER JOIN purchase_items AS i ON p.purchase_id = i.purchase_id " +
+                "WHERE p.purchase_id = ?";
+
+    try {
+        let [result] = await db_con.query(query, [purchase_id]);
+        return result;
+    } catch (err) {
+        console.log("Error getting purchase_items " + err);
         return null;
     }
 }
