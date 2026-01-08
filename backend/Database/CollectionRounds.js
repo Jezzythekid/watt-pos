@@ -5,7 +5,7 @@
 
 export async function generateOverview_db(db_con) {
     let query =
-        "SELECT u.student_number as student_number, SUM(p.total_price) as total " +
+        "SELECT u.student_number as student_number, u.first_name as first_name, u.last_name as last_name, SUM(p.total_price) as total " +
         "FROM users u " +
         "INNER JOIN purchases p " +
         "ON p.user_id = u.user_id " +

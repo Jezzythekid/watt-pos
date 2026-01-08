@@ -115,6 +115,14 @@ export const overview_columns = [
         selector: row => row.student_number,
     },
     {
+        name: "First name",
+        selector: row => row.first_name,
+    },
+    {
+        name: "Last name",
+        selector: row => row.last_name,
+    },
+    {
         name: "Total spend",
         selector: row => row.total,
     }
