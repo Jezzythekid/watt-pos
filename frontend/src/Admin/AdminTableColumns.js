@@ -116,7 +116,6 @@ export const overview_columns = [
     },
     {
         name: "Total spend",
-        // TODO: delegate rounding to backend
-        selector: row => Number(row.total).toFixed(2),
+        selector: row => row.total,
     }
 ];

@@ -57,7 +57,7 @@ export async function create_products_table(db_con) {
         let query = "CREATE TABLE IF NOT EXISTS POS.products (" + 
                 "product_id int NOT NULL AUTO_INCREMENT," +
                 "product_name varchar(255)," + 
-                "price float," + 
+                "price DECIMAL(5, 2)," + 
                 "stock int," +
                 "legal_age bool," + 
                 "category_id int," + 
@@ -80,7 +80,7 @@ export async function create_purchases_table(db_con) {
                 "purchase_id int NOT NULL AUTO_INCREMENT," +
                 "user_id int NOT NULL," +
                 "timestamp datetime DEFAULT CURRENT_TIMESTAMP," +
-                "total_price float NOT NULL," + 
+                "total_price DECIMAL(5, 2) NOT NULL," + 
                 "PRIMARY KEY (purchase_id)," +
                 "FOREIGN KEY (user_id) REFERENCES POS.users(user_id))";
         
@@ -99,9 +99,9 @@ export async function create_purchase_items_table(db_con) {
                 "purchase_id int NOT NULL," +
                 "product_id int NOT NULL," +
                 "product_name VARCHAR(255)," +
-                "price float," + 
+                "price DECIMAL(5, 2)," + 
                 "amount int," +
-                "subtotal_price float," +
+                "subtotal_price DECIMAL(5, 2)," +
                 "FOREIGN KEY (purchase_id) REFERENCES POS.purchases(purchase_id))";
         
         await db_con.query(query);
