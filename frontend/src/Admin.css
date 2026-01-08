@@ -42,9 +42,10 @@
     gap: 1.5rem;
 }
 
-/* .table button {
+.table-btn {
     margin-top: 1em;
-} */
+    margin-right: 1em;
+}
 
 .table-row {
     display: flex;

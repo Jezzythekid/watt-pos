@@ -17,6 +17,8 @@ RUN npm install react-router-dom
 #  for tables (uses styled-components)
 RUN npm install react-data-table-component styled-components
 
+# for generating .csv files 
+RUN npm install react-csv
 
 RUN npm install
  

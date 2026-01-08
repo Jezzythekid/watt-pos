@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { CSVLink } from "react-csv"
+
 import { overview_columns } from "../../Admin/AdminTableColumns";
 
 import AdminTable from "../../Admin/AdminTable";
@@ -32,7 +34,10 @@ const CollectionRounds = () => {
     return (
         <div class="table">
             <AdminTable data={data} columns={overview_columns} />
-            <button onClick={() => {get_overview()}}>Generate Overview</button>
+            <button class="table-btn" onClick={() => {get_overview()}}>Generate Overview</button>
+            <CSVLink data={data}>
+              <button class="table-btn">Download overview</button>
+            </CSVLink>
         </div>
     )
 }
