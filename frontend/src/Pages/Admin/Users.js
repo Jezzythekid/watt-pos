@@ -103,20 +103,45 @@ const Users = () => {
      */
     async function handleAddNewUser() {
 
-        let data = {
+        // password will be the same as the username (student_number)
+        let auth_data = {
             username: bufRow.student_number,
             password: bufRow.student_number
         };
 
-        try {
-            let result = await axios.post('http://localhost:3000/api/add_user', data);
-            if (result.data == "success") { 
-                get_users();
-                setBufRow(null);
+        let user_data = {
+            student_number: bufRow.student_number,
+            new_data: {
+            first_name: bufRow.first_name,
+            last_name: bufRow.last_name,
+            legal_age: bufRow.legal_age,
+            enabled: bufRow.enabled,
+            admin: bufRow.admin
             }
-            else alert('error adding user');
+        }
+
+        let result;
+
+        try {
+            // add new user with only username and password.
+            result = await axios.post('http://localhost:3000/api/add_user', auth_data);
+
+            // check if successfull
+            if (result.data != "success") throw "API Error adding new user:\n" + result.data;
+
+            // edit the new user with the rest of the info
+            result = await axios.post('http://localhost:3000/api/modify_user', user_data);
+
+            // check if successfull
+            if (result.data != "success") throw "API Error modifying new user:\n" + result.data;
+
+            // clear bufRow
+            setBufRow(null);
+            get_users();
         } catch (err) {
-            console.error("error adding user " + err);
+            console.error("Error adding user:\n" + err);
+            alert("Error adding user:\n" + err);
+            get_users();
         }
     }
 
