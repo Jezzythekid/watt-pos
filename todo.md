@@ -44,6 +44,7 @@ Features enhance the experience and is somewhat expected:
 
 Features that would exceed expectations: 
 
+- [ ] Products in admin screen should be categorized
 - [ ] Admins could set a maximum budget per member
 - [ ] The POS could be connected to Conscribo
 

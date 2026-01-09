@@ -109,6 +109,25 @@ export const products_columns = [
     }
 ];
 
+export const category_columns = [
+    {
+        name: "Category ID",
+        selector: row => row.id
+    },
+    {
+        name: "Category name",
+        selector: row => row.name
+    },
+    {
+        name: "Category place",
+        selector: row => row.place
+    },
+    {
+        name: "Enabled",
+        selector: row => row.enabled
+    }
+]
+
 export const overview_columns = [
     {
         name: "Student Number",

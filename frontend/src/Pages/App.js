@@ -21,6 +21,7 @@ import Users from "./Admin/Users";
 import Purchases from "./Admin/Purchases";
 import Products from "./Admin/Products";
 import CollectionRounds from "./Admin/CollectionRounds";
+import Categories from "./Admin/Categories";
 
 // import stylesheet
 import '../App.css';
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="users" element={<Users />}/>
             <Route path="purchases" element={<Purchases />}/>
             <Route path="products" element={<Products />}/>
+            <Route path="categories" element={<Categories />}/>
             <Route path="collection_rounds" element={<CollectionRounds />}/>
           </Route>
 
