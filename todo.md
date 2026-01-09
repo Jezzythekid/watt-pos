@@ -22,10 +22,10 @@ Features that make up the basic functionality:
     - [x] add products
     - [x] edit products
     - [x] remove products
-- [ ] Admins must be able to
-    - [ ] add categories
-    - [ ] edit categories
-    - [ ] remove categories
+- [x] Admins must be able to
+    - [x] add categories
+    - [x] edit categories
+    - [x] remove categories
 - [ ] Admins must be able to generate collection rounds
 - [x] Login credentials must be stored securely (hash + salt)
 

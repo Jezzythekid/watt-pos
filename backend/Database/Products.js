@@ -105,18 +105,3 @@ export async function decreaseStock_db(db_con, product_name, amount) {
         return null;
     }
 }
-
-export async function getCategories_db(db_con) {
-    if (!db_con) {
-        console.log("Error: database connection is undefined");
-        return null;
-    }
-    try {
-        let sql = "SELECT category_id as id, category_name as name, category_place as place, enabled FROM POS.categories" ;
-        let [rows] = await db_con.query(sql);
-        return rows;
-    } catch (err) {
-        console.log("Error getting categories: " + err);
-        return null;
-    }
-}

@@ -3,9 +3,10 @@ import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
 import { getUsers, modifyUser, removeUser } from './Users.js';
-import { getProducts, getCategories, modifyProduct, addProduct, removeProduct } from './Products.js';
+import { getProducts, modifyProduct, addProduct, removeProduct } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
 import { getOverview } from './CollectionRounds.js';
+import { addCategory, getCategories, modifyCategory, removeCategory } from './Categories.js';
 
 const app = express();
 // cors used to grant api permissions
@@ -62,6 +63,64 @@ app.post("/api/modify_user", async function(req, res){
     var result = await modifyUser(data.student_number, data.new_data);
 
     return res.send((result != null) ? "success" : "failed");
+});
+
+/*
+ * POST API handler that adds a category to the database
+ * data should contain an object of the new category: 
+ *   (category_name, category_place, enabled) 
+ */
+
+app.post("/api/add_category", async function(req, res) {
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request to add product: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    // Add category to database
+    var result = await addCategory(data);
+
+    return res.send(result ? "success" : "failed");
+});
+
+/*
+ * POST API handler that modifies a category
+ * data should contain the id of the category to be modified
+ * and an object of the new product data: 
+ *   (category_name, category_place, enabled) 
+ */
+app.post("/api/modify_category", async function(req, res){
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request to modify product: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    // modify category in database
+    var result = await modifyCategory(data.category_id, data.modified_category);
+
+    return res.send((result != null) ? "success" : "failed");
+})
+
+/*
+ * POST API handler that removes a category from the database
+ * data should contain the id of the category:  
+ */
+app.post("/api/remove_category", async function(req, res) {
+    // convert data to stringified JSON
+    data = JSON.stringify(req.body);
+    console.log("handling POST request to remove product: " + data);
+
+    // parsing JSON data
+    var data = JSON.parse(data);
+
+    // Removing category from database
+    var result = await removeCategory(data.category_id);
+
+    return res.send(result ? "success" : "failed");
 });
 
 /*

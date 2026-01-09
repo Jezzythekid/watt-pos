@@ -112,18 +112,23 @@ export const products_columns = [
 export const category_columns = [
     {
         name: "Category ID",
+        key: "id",
+        read_only: true,
         selector: row => row.id
     },
     {
         name: "Category name",
+        key: "name",
         selector: row => row.name
     },
     {
-        name: "Category place",
+        name: "Place priority",
+        key: "place",
         selector: row => row.place
     },
     {
         name: "Enabled",
+        key: "enabled",
         selector: row => row.enabled
     }
 ]
