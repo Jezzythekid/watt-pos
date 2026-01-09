@@ -10,7 +10,7 @@ export const users_collumns = [
     {
         name: 'Studentnumber',
         key: 'student_number',
-        read_only: true,
+        read_only: false,
         selector: row => row.student_number,
     },
     {
