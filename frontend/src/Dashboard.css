@@ -151,7 +151,7 @@ body {
 /* Admin / Logout buttons */
 .dashboard-actions {
   display: flex;
-  justify-content: flex-end;
+  /* justify-content: flex-end; */
   gap: 12px;
   margin-top: 25px;
 }
