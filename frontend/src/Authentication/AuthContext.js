@@ -24,20 +24,17 @@ export const AuthProvider = ({ children }) => {
         try {
             // Send POST request with username + password
             var post_response = await axios.post('http://localhost:3000/api/login/', data);
-            // Store response
-            response = post_response;
-            console.log("send data: " + JSON.stringify(data));
+
+            response = post_response.data[0];
         } catch (err) {
             console.log("error on sending data:" + err);
             return false;
         }
 
-        console.log("response: " + response.data + " type: " + typeof(response.data));
-
         // Check if login was succefull
-        if (response.data == "success") {
+        if (response.student_number == username) {
             console.log("login successfull");
-            setUser({ username });
+            setUser(response);
             return true;
         }
         console.log("login failed");

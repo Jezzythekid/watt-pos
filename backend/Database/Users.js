@@ -10,20 +10,20 @@ export async function lookupUser_db(db_con, username) {
         // query with ? as escape placeholder to avoid sql injection
         // lookup username in database
         let query = "SELECT * FROM POS.users WHERE student_number = ?";
-        let [rows, fields] = await db_con.query(query, [username]);
+        let [rows] = await db_con.query(query, [username]);
 
         // check if user exsist, returning false if not
         if (Object.keys(rows).length == 0) {
             console.log("user " + username + " does not exist")
-            return false;
+            return null;
         }
 
         // user exsist, return true
-        return true;
+        return rows;
     } catch(err) {
         // on error: return false and print error to console
         console.log("error checking if user exsist:", err);
-        return false;
+        return null;
     }
 }
 

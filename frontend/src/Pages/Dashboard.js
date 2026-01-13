@@ -50,7 +50,7 @@ const Dashboard = () => {
 
   return (
     <div class="Dashboard">
-      <p>Welcome {user.username}</p>
+      <p>Welcome {user.first_name}</p>
       <Categories setCategory={setCategory}/>
       <div class="layout">
         <Products cart={cart} 

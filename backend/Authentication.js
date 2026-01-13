@@ -4,8 +4,6 @@ import { lookupUser_db, comparePassword_db, addNew_db } from './Database/Users.j
 /* loginUser(username, password)
  * function connects to the database and checks if the username + password
  * combination exsists
- *
- * TODO: implement hashing + salting algorithm
  */ 
 export async function loginUser(username, password) {
     // Connect to database
@@ -16,8 +14,8 @@ export async function loginUser(username, password) {
     }
 
     // Check if username exsist
-    let exsist = await lookupUser_db(db_con, username);
-    if (!exsist) {
+    let user = await lookupUser_db(db_con, username);
+    if (user == null) {
         disconnect_db(db_con); 
         return false;
     }
@@ -31,7 +29,7 @@ export async function loginUser(username, password) {
 
     disconnect_db(db_con);
 
-    return true
+    return user
 }
 
 export async function addUser(username, password) {

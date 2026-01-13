@@ -1,4 +1,4 @@
-import { getAllUsers_db, modifyUser_db, removeUser_db } from "./Database/Users.js";
+import { getAllUsers_db, lookupUser_db, modifyUser_db, removeUser_db } from "./Database/Users.js";
 import { connect_db, disconnect_db } from "./Database/Connection.js";
 
 export async function getUsers() {

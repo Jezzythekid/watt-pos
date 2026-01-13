@@ -32,7 +32,7 @@ app.post("/api/login", async function(req, res) {
     // checking if username + password combination exsist
     var result = await loginUser(data.username, data.password);
 
-    return res.send(result ? "success" : "failed");
+    return res.send(result == null ? "failed" : result);
 });
 
 app.post("/api/add_user", async function(req, res) {
