@@ -5,7 +5,7 @@ import { loginUser, addUser } from './Authentication.js';
 import { getUsers, modifyUser, removeUser } from './Users.js';
 import { getProducts, modifyProduct, addProduct, removeProduct } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
-import { getOverview } from './CollectionRounds.js';
+import { getOverview, startNewPeriod } from './CollectionRounds.js';
 import { addCategory, getCategories, modifyCategory, removeCategory } from './Categories.js';
 
 const app = express();
@@ -63,6 +63,15 @@ app.post("/api/modify_user", async function(req, res){
     var result = await modifyUser(data.student_number, data.new_data);
 
     return res.send((result != null) ? "success" : "failed");
+});
+
+app.post("/api/start_new_period", async function(req, res) {
+    console.log("handling POST request to start new period");
+
+    // Add category to database
+    var result = await startNewPeriod();
+
+    return res.send(result ? "success" : "failed");
 });
 
 /*

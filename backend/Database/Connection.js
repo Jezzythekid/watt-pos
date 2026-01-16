@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-import { create_POS_database, create_users_table, create_categories_table, create_products_table, create_purchases_table, create_purchase_items_table } from './Initialization.js'
+import { create_POS_database, create_users_table, create_categories_table, create_products_table, create_purchases_table, create_purchase_items_table, create_period_table } from './Initialization.js'
 
 export async function connect_db() {
     // Connect to database and return connection if successfull
@@ -36,6 +36,9 @@ export async function connect_db() {
 
     // create purchase_items table
     await create_purchase_items_table(db_con);
+
+    // create period table
+    await create_period_table(db_con);
 
     return db_con;
 }

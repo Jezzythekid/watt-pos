@@ -111,3 +111,30 @@ export async function create_purchase_items_table(db_con) {
         return null;
     }
 }
+
+export async function create_period_table(db_con) {
+    // create periods table
+    let query = 
+        "CREATE TABLE IF NOT EXISTS POS.periods (" + 
+        "period_id int NOT NULL AUTO_INCREMENT," +
+        "date_start datetime NOT NULL," +
+        "is_current bool NOT NULL, " +
+        "PRIMARY KEY (period_id))";
+    
+    try {
+        await db_con.query(query);
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error creating POS.periods", err);
+        return null;
+    }
+
+    try {
+        await db_con.query(query);
+    } catch (err) {
+        // on error: return NULL and print error to console
+        console.log("error initializing POS.periods", err);
+        return null;
+    }
+
+}

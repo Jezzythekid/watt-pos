@@ -19,3 +19,70 @@ export async function generateOverview_db(db_con) {
         return null;
     }
 }
+
+/* 
+ * createPeriod_db, creates a new period in the periods table
+ * the new period get initialized with:
+ *  date_start = CURRENT_TIMESTAMP
+ *  is_current = false
+ */
+export async function createPeriod_db(db_con) {
+    let query =
+        "INSERT INTO periods (date_start, is_current) " +
+        "VALUES (CURRENT_TIMESTAMP, false)";
+
+    let period_id;
+
+    try {
+        let [result] = await db_con.query(query);
+
+        // check if a new row got added
+        if (result.affectedRows != 1) throw "affectedRows: " + result.affectedRows + " expected 1";
+
+        // get id of added period
+        period_id = result.insertId;
+        console.log("Created new period with ID: " + period_id);
+    } catch (err) {
+        console.log("error while creating period: " + err);
+        return null;
+    }
+
+    return period_id;
+}
+
+/* 
+ * createPeriod_db, creates a new period in the periods table
+ */
+export async function updateCurrentPeriod_db(db_con, newPeriodId) {
+    let query = "UPDATE periods SET is_current = FALSE WHERE is_current = TRUE"
+
+    // disable the previouse period
+    try {
+        let [result] = await db_con.query(query);
+
+        // check if a new row got added (unless it is the first period, because it is default false)
+        if (result.affectedRows != 1 && newPeriodId != 1) throw "affectedRows: " + result.affectedRows + " expected 1";
+
+        console.log("Disbaled current period");
+    } catch (err) {
+        console.log("error while disabling current period: " + err);
+        return null;
+    }
+
+    query = "UPDATE periods SET is_current = TRUE WHERE period_id = ?"
+
+    // enable the new period
+    try {
+        let [result] = await db_con.query(query, [newPeriodId]);
+
+        // check if a new row got added
+        if (result.affectedRows != 1) throw "affectedRows: " + result.affectedRows + " expected 1";
+
+        console.log("Enabled period: " + newPeriodId);
+    } catch (err) {
+        console.log("error while enabling period " + newPeriodId + ": " + err);
+        return null;
+    }
+
+    return true;
+}
