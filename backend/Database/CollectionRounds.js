@@ -21,6 +21,21 @@ export async function generateOverview_db(db_con) {
 }
 
 /* 
+ * createPeriod_db gets all periods from the database
+ */
+export async function getPeriods_db(db_con) {
+    let query = "SELECT * FROM periods";
+
+    try {
+        let [rows] = await db_con.query(query);
+        return rows;
+    } catch (err) {
+        console.log("Error getting periods: " + err);
+        return null;
+    }
+}
+
+/* 
  * createPeriod_db, creates a new period in the periods table
  * the new period get initialized with:
  *  date_start = CURRENT_TIMESTAMP

@@ -1,11 +1,10 @@
-import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
 import { loginUser, addUser } from './Authentication.js';
 import { getUsers, modifyUser, removeUser } from './Users.js';
 import { getProducts, modifyProduct, addProduct, removeProduct } from './Products.js';
 import { addPurchase, getAllPurchases } from './Purchases.js';
-import { getOverview, startNewPeriod } from './CollectionRounds.js';
+import { getOverview, getPeriods, startNewPeriod } from './CollectionRounds.js';
 import { addCategory, getCategories, modifyCategory, removeCategory } from './Categories.js';
 
 const app = express();
@@ -65,6 +64,11 @@ app.post("/api/modify_user", async function(req, res){
     return res.send((result != null) ? "success" : "failed");
 });
 
+/*
+ * POST API handler that starts a new period
+ * this adds a new period to the database, disables the current period
+ * and enabled the new period
+ */
 app.post("/api/start_new_period", async function(req, res) {
     console.log("handling POST request to start new period");
 
@@ -79,7 +83,6 @@ app.post("/api/start_new_period", async function(req, res) {
  * data should contain an object of the new category: 
  *   (category_name, category_place, enabled) 
  */
-
 app.post("/api/add_category", async function(req, res) {
     // convert data to stringified JSON
     data = JSON.stringify(req.body);
@@ -137,7 +140,6 @@ app.post("/api/remove_category", async function(req, res) {
  * data should contain an object of the new product: 
  *   (product_name, price, stock, legal_age, category_id, enabled) 
  */
-
 app.post("/api/add_product", async function(req, res) {
     // convert data to stringified JSON
     data = JSON.stringify(req.body);
@@ -216,6 +218,18 @@ app.post("/api/add_purchase", async function(req, res) {
 
     return res.send(result ? "success" : "failed");
 });
+
+/*
+ * POST API handler that gets all periods from the database
+ * returns "failed" on error.
+ */
+app.get("/api/get_periods", async function(req, res) {
+    // get periods from database
+    var result = await getPeriods();
+    
+    return res.send((result == null) ? "failed" : result )
+});
+
 
 app.get("/api/get_products", async function(req, res) {
     // Get query parameters

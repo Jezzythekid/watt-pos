@@ -1,5 +1,5 @@
 import { connect_db, disconnect_db } from "./Database/Connection.js";
-import { createPeriod_db, generateOverview_db, updateCurrentPeriod_db } from "./Database/CollectionRounds.js";
+import { createPeriod_db, generateOverview_db, getPeriods_db, updateCurrentPeriod_db } from "./Database/CollectionRounds.js";
 
 /*
  * getOverview creates an overview of all users and all total spending
@@ -14,10 +14,21 @@ export async function getOverview() {
     
     disconnect_db(db_con);
     return result;
-} 
+}
+
+export async function getPeriods() {
+    let db_con = await connect_db();
+    if (db_con == null) return false;
+
+    // create new period
+    let result = getPeriods_db(db_con);
+    
+    disconnect_db(db_con);
+    return result;
+}
 
 export async function startNewPeriod() {
-    var db_con = await connect_db();
+    let db_con = await connect_db();
     if (db_con == null) return false;
 
     // create new period
