@@ -6,6 +6,8 @@ export async function  insertPurchase_db(db_con, user_name, total_price) {
 
         let [result]  = await db_con.query(query, [total_price, user_name]);
 
+        // TODO check if a new row was added
+
         // get the generated purchase_id
         let purchase_id = result.insertId;
 

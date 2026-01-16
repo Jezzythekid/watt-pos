@@ -18,7 +18,6 @@ export const AuthProvider = ({ children }) => {
     function isLegalAge(birthdate) {
         const birthday_ms = Date.parse(birthdate);
         let diff_ms = Date.now() - birthday_ms; 
-        console.log("User: " + JSON.stringify(user) + "\nbirthday: " + birthday_ms + " diff: " + diff_ms);
 
         // true if difference > 18 years
         // (18 * 365 * 24 * 60 * 60 * 100) = 567.648.000.000ms = 18 years

@@ -29,7 +29,7 @@ const Dashboard = () => {
   async function submitPurchase() {
     // setup packet
     var data = {
-      user_name:Number(user.username),
+      user_name:Number(user.student_number),
       total_price:totalPrice,
       products:cart
     }
