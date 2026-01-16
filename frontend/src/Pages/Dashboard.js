@@ -48,6 +48,9 @@ const Dashboard = () => {
     response == "success" ? navigate("/login") : alert("error purchase was unsuccessful\n" + response);
   }
 
+  const AdminButton = () => 
+    user.admin ? <button class="admin-btn" onClick={ () => navigate("/admin") }>Admin</button> : "";
+
   return (
     <div class="Dashboard">
       <p>Welcome {user.first_name}</p>
@@ -56,18 +59,21 @@ const Dashboard = () => {
         <Products cart={cart} 
           setCart={setCart} 
           category={category} 
-          setTotalPrice={setTotalPrice}/>
+          setTotalPrice={setTotalPrice}
+          userLegalAge={user.legal_age}
+          />
         <div class="cart">
           <Cart cart={cart} 
           setCart={setCart}
           totalPrice={totalPrice}
-          setTotalPrice={setTotalPrice}/>
+          setTotalPrice={setTotalPrice}
+          />
           <button class="cart" onClick={submitPurchase}>buy</button>
         </div>
       </div>
       <div class="dashboard-actions">
-        <button class="admin-btn" onClick={ () => navigate("/admin") }>Admin</button>
         <button class="logout-btn" onClick={ () => navigate("/login") }>Log Out</button>
+        <AdminButton />
       </div>
     </div>
   );  

@@ -9,7 +9,7 @@ export async function lookupUser_db(db_con, username) {
     try {
         // query with ? as escape placeholder to avoid sql injection
         // lookup username in database
-        let query = "SELECT * FROM POS.users WHERE student_number = ?";
+        let query = "SELECT first_name, last_name, student_number, birtdate as birthdate, enabled, admin FROM POS.users WHERE student_number = ?";
         let [rows] = await db_con.query(query, [username]);
 
         // check if user exsist, returning false if not

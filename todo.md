@@ -10,10 +10,11 @@ Features that make up the basic functionality:
 - [x] Users must be able to view products
 - [x] Users must be able to see if products are in stock
 - [x] Users must be able to purchase products
-- [ ] Users under 18 must not be able to purchase 18+ products
+- [x] Users under 18 must not be able to purchase 18+ products
 - [x] Products must be displayed categorized
 - [x] Product stock must be updated after each purchase
 - [x] Admins must be able to log in
+- [x] Only Admins can access the admin page
 - [x] Admins must be able to
     - [x] add users
     - [x] edit users
