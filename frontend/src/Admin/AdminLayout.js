@@ -13,7 +13,8 @@ const AdminLayout = () => {
             <li><NavLink to="/admin/products">Products</NavLink></li>
             <li><NavLink to="/admin/categories">Categories</NavLink></li>
             <li><NavLink to="/admin/purchases">Purchases</NavLink></li>
-            <li><NavLink to="/admin/collection_rounds">Collection Rounds</NavLink></li>
+            <li><NavLink to="/admin/periods">Periods</NavLink></li>
+            <li><NavLink to="/admin/collection_rounds">Overview</NavLink></li>
             <li><NavLink to="/dashboard">Back to Dashboard</NavLink></li>
             </ul>
         </div>

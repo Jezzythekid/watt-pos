@@ -151,3 +151,18 @@ export const overview_columns = [
         selector: row => row.total,
     }
 ];
+
+export const periods_columns = [
+    {
+        name: "Period ID",
+        selector: row => row.period_id
+    },
+    {
+        name: "Start Date",
+        selector: row => row.date_start
+    },
+    {
+        name: "Current",
+        selector: row => row.is_current
+    }
+]

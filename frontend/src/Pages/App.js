@@ -20,6 +20,7 @@ import AdminLayout from "../Admin/AdminLayout";
 import Users from "./Admin/Users";
 import Purchases from "./Admin/Purchases";
 import Products from "./Admin/Products";
+import Periods from "./Admin/Periods";
 import CollectionRounds from "./Admin/CollectionRounds";
 import Categories from "./Admin/Categories";
 
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="purchases" element={<Purchases />}/>
             <Route path="products" element={<Products />}/>
             <Route path="categories" element={<Categories />}/>
+            <Route path="periods" element={<Periods />}/>
             <Route path="collection_rounds" element={<CollectionRounds />}/>
           </Route>
 
