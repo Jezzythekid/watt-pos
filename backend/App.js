@@ -262,7 +262,10 @@ app.get("/api/get_purchases", async function(req, res) {
 });
 
 app.get("/api/get_total_overview", async function(req, res) {
-    var result = await getOverview();
+    // Get period from request
+    const {period_id} = req.query;
+
+    var result = await getOverview(period_id);
 
     return res.send(result);
 })
