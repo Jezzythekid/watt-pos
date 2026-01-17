@@ -1,12 +1,16 @@
 export async function  insertPurchase_db(db_con, user_name, total_price) {
-    try {
-        let query = "INSERT INTO POS.purchases (user_id, total_price) " +
-            "SELECT DISTINCT POS.users.user_id, ? FROM POS.users " +
-            "WHERE POS.users.student_number = ?";
+    let query = "INSERT INTO purchases (user_id, period_id, total_price) " +
+            "SELECT DISTINCT u.user_id, p.period_id, ? FROM users u " +
+            "INNER JOIN periods p " +
+            "ON p.is_current = TRUE " +
+            "WHERE u.student_number = ?";
 
+    // insert user_id, current period_id and total_price into the purchases table
+    try {
         let [result]  = await db_con.query(query, [total_price, user_name]);
 
-        // TODO check if a new row was added
+        // check if a new row is added
+        if (result.affectedRows != 1) throw "Affected rows = " + result.affectedRows + ", expected 1";
 
         // get the generated purchase_id
         let purchase_id = result.insertId;

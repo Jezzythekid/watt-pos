@@ -79,9 +79,11 @@ export async function create_purchases_table(db_con) {
         let query = "CREATE TABLE IF NOT EXISTS POS.purchases (" + 
                 "purchase_id int NOT NULL AUTO_INCREMENT," +
                 "user_id int NOT NULL," +
+                "period_id int NOT NULL, " +
                 "timestamp datetime DEFAULT CURRENT_TIMESTAMP," +
                 "total_price DECIMAL(5, 2) NOT NULL," + 
                 "PRIMARY KEY (purchase_id)," +
+                "FOREIGN KEY (period_id) REFERENCES POS.periods(period_id), " +
                 "FOREIGN KEY (user_id) REFERENCES POS.users(user_id))";
         
         await db_con.query(query);
@@ -128,13 +130,4 @@ export async function create_period_table(db_con) {
         console.log("error creating POS.periods", err);
         return null;
     }
-
-    try {
-        await db_con.query(query);
-    } catch (err) {
-        // on error: return NULL and print error to console
-        console.log("error initializing POS.periods", err);
-        return null;
-    }
-
 }

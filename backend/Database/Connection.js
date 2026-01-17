@@ -31,14 +31,14 @@ export async function connect_db() {
     // create products table
     await create_products_table(db_con);
 
+    // create period table
+    await create_period_table(db_con);
+
     // create purchases table
     await create_purchases_table(db_con);
 
     // create purchase_items table
     await create_purchase_items_table(db_con);
-
-    // create period table
-    await create_period_table(db_con);
 
     return db_con;
 }
