@@ -3,7 +3,6 @@ import { createPeriod_db, generateOverview_db, generatePeriodOverview_db, getPer
 
 /*
  * getOverview creates an overview of all users and all total spending
- * TODO: implement overviews with collection rounds that show the overview within a certain time period 
  */
 export async function getOverview(period_id) {
     var db_con = await connect_db();
