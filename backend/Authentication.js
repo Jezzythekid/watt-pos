@@ -9,7 +9,6 @@ export async function loginUser(username, password) {
     // Connect to database
     var db_con = await connect_db();
     if (db_con == null) {
-        disconnect_db(db_con); 
         return false;
     }
 

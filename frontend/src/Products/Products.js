@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 
 // Products components handles the getting of the products from the backend
-// TODO: add out of stock stuff
 export function Products({ cart, setCart, category, setTotalPrice, userLegalAge}) {
   const [products, setProducts] = useState([]);
 
@@ -56,7 +55,7 @@ export function Products({ cart, setCart, category, setTotalPrice, userLegalAge}
   // The key prop in <li> is necessary for React to efficiently update lists
   const listProducts = products.map(product => 
     <li class="product-item" key={product.product_id}>
-      <button disabled={!userLegalAge && product.legal_age} onClick={() => {addToCart(product.product_id, product.product_name, product.price);}}>
+      <button disabled={!userLegalAge && product.legal_age} onClick={() => {addToCart(product.product_id, product.product_name, Number(product.price));}}>
         {!userLegalAge && product.legal_age ? "Disabled" : "Add to cart"}
       </button>
       {product.product_name} <br/>

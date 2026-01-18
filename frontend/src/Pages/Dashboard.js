@@ -27,6 +27,12 @@ const Dashboard = () => {
   const [totalPrice, setTotalPrice] = useState(0.0);
 
   async function submitPurchase() {
+    // if cart is empty, dont create purchase
+    if (cart.length == 0) {
+      navigate("/login");
+      return;
+    }
+    
     // setup packet
     var data = {
       user_name:Number(user.student_number),

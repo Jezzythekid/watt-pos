@@ -40,10 +40,11 @@ export const AuthProvider = ({ children }) => {
         try {
             // Send POST request with username + password
             let post_response = await axios.post('http://localhost:3000/api/login/', data);
+            if (!post_response.data) throw "API error";
 
-            response = post_response.data[0];
+            response = post_response.data[0];           
         } catch (err) {
-            console.log("error on sending data:" + err);
+            console.log("error on sending data: " + err);
             return false;
         }
 
