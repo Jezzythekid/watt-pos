@@ -18,6 +18,7 @@ const AdminTable = ({columns, data, onRowSelect, enableExpandableRows, expandabl
                 selectableRowsHighlight
                 onSelectedRowsChange={onRowSelect}
                 expandableRows={enableExpandableRows}
+                expandOnRowClicked
                 expandableRowsComponent={expandableRowsComponent}
             />
         </div>

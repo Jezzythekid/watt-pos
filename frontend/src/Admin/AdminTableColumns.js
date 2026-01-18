@@ -56,7 +56,7 @@ export const purchases_collumns = [
     },
     {
         name: 'Timestamp',
-        selector: row => row.timestamp,
+        selector: row => new Date(row.timestamp).toLocaleString("nl-NL"),
     },
     {
         name: 'Total price',
@@ -159,7 +159,7 @@ export const periods_columns = [
     },
     {
         name: "Start Date",
-        selector: row => row.date_start
+        selector: row => new Date(row.date_start).toLocaleString("nl-NL")
     },
     {
         name: "Current",

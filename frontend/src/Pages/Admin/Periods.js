@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from 'axios';
+import { CSVLink } from "react-csv"
 
 import { periods_columns } from "../../Admin/AdminTableColumns";
 
@@ -11,12 +12,12 @@ const Periods = () => {
     
     async function get_periods() {
         try {
-          let result = await fetch("http://localhost:3000/api/get_periods");
-          let data = await result.json();
-          setData(data);
+			let result = await fetch("http://localhost:3000/api/get_periods");
+			let data = await result.json();
+			setData(data);
         } catch (error) {
-          console.error("Error fetching periods:", error);
-          setData([]);
+			console.error("Error fetching periods:", error);
+			setData([]);
         }
     }
     
@@ -38,14 +39,30 @@ const Periods = () => {
     }
 
     // TODO add function to generate overvieuw based on the expanded period 
-    const ExpandedComponent = () => {
-      return (
-        <div class="expanded-content">
-          <button onClick={() => alert("work in progress")}>Generate Users Overview</button><br/><br/>
-          <button onClick={() => alert("work in progress")}>Generate Purchases Overview</button><br/><br/>
-          <button onClick={() => alert("work in progress")}>Generate Products Overview</button><br/><br/>
-        </div>
-      )
+    const ExpandedComponent = ({data}) => {
+		const [csvData, setCsvData] = useState(null);
+
+		async function get_overview(period) {
+			let processed_data;
+			try {
+				let result = await fetch("http://localhost:3000/api/get_total_overview?period_id=" + period);
+				processed_data = await result.json();
+				setCsvData(processed_data);
+			} catch (error) {
+				console.error("Error fetching products:", error);
+				setCsvData(null);
+			}
+    	}
+
+		// TODO: fix hiding download button when csvData == null
+		return (
+			<div class="expanded-content"><ul>
+				<li>{!csvData && (<button onClick={() => get_overview(data.period_id)}>Generate Total Users Purchases Overview</button>)}
+				{csvData && (<CSVLink data={csvData} filename={"total_users_purchases" + new Date(data.date_start).toLocaleDateString("nl-NL") + ".csv"}><button>Download Total Users Purchases Overview</button></CSVLink>)}</li>
+				<li><button onClick={() => alert("work in progress")}>Generate Purchases Overview</button></li>
+				<li><button onClick={() => alert("work in progress")}>Generate Products Overview</button></li>
+			</ul></div>
+		)
     }
     
     return (

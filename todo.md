@@ -27,7 +27,7 @@ Features that make up the basic functionality:
     - [x] add categories
     - [x] edit categories
     - [x] remove categories
-- [ ] Admins must be able to generate collection rounds
+- [x] Admins must be able to generate collection rounds
 - [x] Login credentials must be stored securely (hash + salt)
 
 ## Should
