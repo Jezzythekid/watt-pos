@@ -162,7 +162,7 @@ const Products = () => {
                 onRemove_row={() => handleRemoveCategory(bufRow?.id)}
                 onAddNew_row={() => handleAddCategory()}/>
             </div>
-            <button onClick={handleChangeState}>Add new Product</button>
+            <button onClick={handleChangeState}>Add new Category</button>
         </div>
     )
 }
