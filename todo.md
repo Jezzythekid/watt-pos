@@ -29,6 +29,7 @@ Features that make up the basic functionality:
     - [x] remove categories
 - [x] Admins must be able to generate collection rounds
 - [x] Login credentials must be stored securely (hash + salt)
+- [ ] Add athorization in API
 
 ## Should
 

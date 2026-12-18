@@ -120,6 +120,14 @@ const Users = () => {
             }
         }
 
+        addUserToBackend(auth_data, user_data);
+    }
+
+    /*
+     * Helper function for handleAddNewUser()
+     */
+    async function addUserToBackend(auth_data, user_data) {
+
         let result;
 
         try {
@@ -181,6 +189,7 @@ const Users = () => {
                     onAddNew_row={() => handleAddNewUser()}/>
             </div>
             <button onClick={handleChangeState}>Add new User</button>
+            <button >Upload Users .csv File</button>
         </div>
     )
 }
